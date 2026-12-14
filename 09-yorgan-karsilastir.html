@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yorgan karşılaştırma | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:clamp(24px,3vw,36px);text-align:left}
+.taraf{background:var(--kart);border-radius:clamp(26px,3vw,38px);padding:clamp(8px,1vw,12px);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.taraf .foto{aspect-ratio:16/10;border-radius:clamp(20px,2.4vw,28px)}
+.gez{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sand);border-radius:99px;padding:5px;margin:10px 0}.gez .yuv{width:44px;height:44px;box-shadow:none}.gez b{font-weight:600;text-align:center;line-height:1.2}
+.bilgi{padding:8px clamp(6px,1.4vw,20px) 4px;display:grid;gap:12px}.bilgi strong{font:500 clamp(1.5rem,2.6vw,2.1rem)/1.15 var(--sans);letter-spacing:-.015em}
+.bilgi div{line-height:1.35}.bilgi span{display:block;color:var(--muted);font-size:.94rem}.bilgi div:not(.ayni) em{background:var(--clay);border-radius:12px;padding:3px 10px;margin:3px 0 0 -2px;display:inline-block}.bilgi em{font-style:normal;font-weight:500}
+.taraf .btn{margin-top:auto}.taraf .bilgi{margin-bottom:18px}
+.ortak{background:var(--sand);border-radius:28px;padding:18px 26px;margin-top:clamp(10px,2vw,24px);color:var(--muted);text-wrap:balance}.ortak b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.gez{display:grid;grid-template-columns:1fr 1fr;background:none;padding:4px 0 0}.gez b{grid-column:1/-1;order:-1}.gez .yuv{width:100%;border-radius:99px;background:var(--sand)}.taraf .btn{padding-inline:8px}.bilgi em{font-size:.95rem}}
+</style>
+</head>
+<body>
+<main class="ic orta">
+ <h2>Hangi yorgan size göre?</h2>
+ <p class="giris">Oklarla değiştirin, iki yorganı karşılaştırın.</p>
+ <div class="ikili"><article class="taraf" id="t0"></article><article class="taraf" id="t1"></article></div>
+ <p class="ortak"><b>İkisinde de aynı:</b> 4 kat pamuk müslin, arada 3 kat mikro elyaf. 30 derecede yıkanır.</p>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* Bilgiler ürün sayfalarındaki açıklamalardan alındı */
+const SERI = [
+  { ad: 'Econom', k: 'econGinkgo', olcu: '230 x 250 cm', yuz: 'Çift yönlü', tes: 'Ön sipariş, 7-15 gün' },
+  { ad: 'Kalpli', k: 'kalp7', olcu: '240 x 260 cm', yuz: 'Çift yönlü', tes: 'Stokta' },
+  { ad: 'Baklava', k: 'baklavaBej', olcu: '240 x 260 cm', yuz: 'Çift yönlü', tes: 'Stokta' },
+  { ad: 'Bloom Lale', k: 'bloomLale', olcu: '240 x 260 cm', yuz: 'İki ayrı renk', tes: 'Stokta' },
+  { ad: 'Gül Bahçesi', k: 'gul7', olcu: '240 x 260 cm', yuz: 'İki ayrı renk', tes: 'Stokta' },
+  { ad: 'Bloom Menekşe', k: 'bloomMenekse', olcu: '240 x 260 cm', yuz: 'İki ayrı renk', tes: 'Stokta' }
+];
+const SATIR = [['Ölçü', 'olcu'], ['Yüzleri', 'yuz'], ['Teslimat', 'tes']], secili = [0, 4];
+[0, 1].forEach(n => $('#t' + n).innerHTML = `<span class="foto"><img alt=""></span><div class="gez"><button class="yuv" type="button" data-n="${n}" data-y="-1" aria-label="Önceki yorgan">${ikon('sol')}</button><b aria-live="polite"></b><button class="yuv" type="button" data-n="${n}" data-y="1" aria-label="Sonraki yorgan">${ikon('sag')}</button></div><div class="bilgi"></div><a class="btn" target="_top">Yorganı incele</a>`);
+function ciz() {
+  const c = secili.map(i => SERI[i]);
+  c.forEach((s, n) => {
+    const t = '#t' + n + ' '; $(t + 'img').src = gorsel(s.k); $(t + 'img').alt = URUN[s.k].ad; $(t + '.gez b').textContent = s.ad; $(t + '.btn').href = link(s.k);
+    $(t + '.bilgi').innerHTML = `<strong>${tl(URUN[s.k].fiyat)}</strong>` + SATIR.map(([b, a]) => `<div class="${c[0][a] === c[1][a] ? 'ayni' : ''}"><span>${b}</span><em>${s[a]}</em></div>`).join('');
+  });
+}
+$('.ikili').addEventListener('click', e => {
+  const b = e.target.closest('[data-y]'); if (!b) return; const n = +b.dataset.n, y = +b.dataset.y;
+  /* Aynı yorgan iki tarafta birden çıkmasın */
+  do { secili[n] = (secili[n] + y + SERI.length) % SERI.length; } while (secili[0] === secili[1]);
+  ciz();
+});
+ciz();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peştemal galerisi | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.pano{display:grid;gap:clamp(20px,3.4vw,52px);align-items:center;background:var(--clay);border-radius:clamp(32px,4vw,48px);padding:clamp(12px,1.6vw,20px)}
+@media(min-width:900px){.pano{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.yan{padding:16px clamp(16px,3vw,44px) 16px 0}}
+@media(max-width:899px){.yan{padding:0 8px 12px}}
+.sahne{position:relative}.sahne .foto{aspect-ratio:1/1;border-radius:34px}.oklar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.say{background:var(--kart);border-radius:99px;padding:8px 18px;font-weight:500;font-variant-numeric:tabular-nums}
+.yan .giris{margin-bottom:22px}.yan .giris,.yan .al .fiyat{color:var(--ink)}
+.desen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.desen button{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:500;line-height:1.25;padding:5px 5px 12px;border-radius:24px;background:var(--kart);transition:box-shadow var(--gec)}
+.desen .foto{width:100%;aspect-ratio:1/.8}.desen [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--buton);font-weight:600}.desen button:hover{box-shadow:inset 0 0 0 2px var(--sand)}.desen button[aria-pressed=true]:hover{box-shadow:inset 0 0 0 3px var(--buton)}
+.al{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}.al b{display:block;font:500 1.4rem/1.25 var(--sans)}
+</style>
+</head>
+<body>
+<main class="ic">
+ <div class="pano">
+  <div class="sahne"><span class="foto"><img id="buyuk" alt=""></span><div class="oklar"><button class="yuv" type="button" id="geri" aria-label="Önceki desen"></button><span class="say" id="say"></span><button class="yuv" type="button" id="ileri" aria-label="Sonraki desen"></button></div></div>
+  <div class="yan">
+   <h2>Peştemalinizin desenini seçin.</h2>
+   <p class="giris">4 katlı müslin, %100 pamuk, 90&nbsp;x&nbsp;180&nbsp;cm.</p>
+   <div class="desen" id="desen" role="group" aria-label="Desenler"></div>
+   <div class="al" aria-live="polite"><div><b id="ad"></b><span class="fiyat" id="fiyat"></span></div><a class="btn" id="git" target="_top">Ürüne git</a></div>
+  </div>
+ </div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const DESEN = [['kilim', 'Kilim Mirası'], ['incir', 'İncir'], ['balik', 'Balık'], ['vespa', 'Vespalı Kız'], ['karpuz', 'Karpuz'], ['kus', 'Kuş']];
+let i = 0;
+$('#geri').innerHTML = ikon('sol'); $('#ileri').innerHTML = ikon('sag');
+$('#desen').innerHTML = DESEN.map(([k, a], n) => `<button type="button" data-v="${n}"><span class="foto"><img src="${gorsel(k, 360)}" alt=""></span>${a}</button>`).join('');
+function sec(n) {
+  i = (+n + DESEN.length) % DESEN.length; const [k, a] = DESEN[i]; isaretle('#desen', i);
+  $('#buyuk').src = gorsel(k, 1080); $('#buyuk').alt = URUN[k].ad; $('#say').textContent = `${i + 1} / ${DESEN.length}`;
+  $('#ad').textContent = a; $('#fiyat').textContent = tl(URUN[k].fiyat); $('#git').href = link(k);
+}
+secince('#desen', sec); $('#geri').onclick = () => sec(i - 1); $('#ileri').onclick = () => sec(i + 1);
+/* Telefonda parmakla kaydırma */
+let bas = null; const sh = $('.sahne');
+sh.addEventListener('touchstart', e => bas = e.touches[0].clientX, { passive: true });
+sh.addEventListener('touchend', e => { const f = e.changedTouches[0].clientX - bas; if (Math.abs(f) > 45) sec(i + (f < 0 ? 1 : -1)); });
+sec(0);
+</script>
+</body>
+</html>

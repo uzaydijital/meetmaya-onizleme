@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı geri sayım | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.pano{background:var(--buton);color:#fff;border-radius:clamp(32px,4vw,48px);padding:clamp(12px,1.6vw,20px);display:grid;gap:clamp(20px,3vw,48px);align-items:center}
+@media(min-width:900px){.pano{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.sol{padding-left:clamp(16px,3vw,44px)}}
+@media(max-width:899px){.sol{padding:18px 8px 4px;text-align:center}.pano .giris{margin-inline:auto}}
+.pano .giris{color:var(--sand)}.sayac div,.etiket{color:var(--ink)}
+.sayac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0;max-width:440px}@media(max-width:899px){.sayac{margin-inline:auto}}
+.sayac div{background:var(--sand);border-radius:24px;padding:16px 4px 12px;text-align:center}.sayac b{display:block;font:500 clamp(1.8rem,3vw,2.4rem)/1.1 var(--sans);font-variant-numeric:tabular-nums}.sayac span{color:var(--muted);font-size:.92rem}
+.buyuk{position:relative;display:block}.buyuk .foto{aspect-ratio:4/3;border-radius:34px}
+.etiket{position:absolute;left:14px;right:14px;bottom:14px;background:var(--kart);border-radius:26px;padding:10px 10px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.3}.etiket b{display:block;font-weight:600}.etiket .yuv{background:var(--buton);color:#fff;box-shadow:none}
+.serit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}@media(min-width:900px){.serit{gap:20px;margin-top:20px}}
+.mini{display:flex;align-items:center;gap:14px;background:var(--kart);border-radius:28px;padding:10px;box-shadow:inset 0 0 0 1px var(--line);line-height:1.3;transition:box-shadow var(--gec)}.mini:hover{box-shadow:inset 0 0 0 1px var(--line),var(--golge)}.mini .foto{flex:none;width:84px;height:84px}.mini b{display:block;font-weight:600;margin-bottom:2px}.mini .yuv{margin-left:auto;background:var(--sand);box-shadow:none;width:44px;height:44px}
+@media(max-width:899px){.serit{grid-template-columns:1fr;gap:10px}}
+</style>
+</head>
+<body>
+<main class="ic">
+ <div class="pano">
+  <div class="sol">
+   <h2 id="baslik">Yeni yıla sıcacık girin.</h2>
+   <p class="giris" id="alt">Yılbaşı hediyesi için daha vakit var.</p>
+   <div class="sayac" id="sayac" role="timer" aria-label="Yılbaşına kalan süre"></div>
+   <a class="btn kirmizi" target="_top" id="git">Yeni gelenlere bak</a>
+  </div>
+  <a class="buyuk" id="ana" target="_top"></a>
+ </div>
+ <div class="serit" id="serit"></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* AYARLAR: yılbaşı geçince sayaç kalkar, metin kendiliğinden değişir */
+const BITIS = new Date('2027-01-01T00:00:00+03:00');
+const BITINCE = { baslik: 'Mutlu yıllar.', alt: 'Kış daha uzun. Sizi sıcak tutacak yorgan ve örtüler burada.' };
+const BUYUK = 'kis7', ALTTAKILER = ['kimonoPudra', 'throwTuruncu', 'kirlent'];
+$('#git').href = SITE + '/yeni-gelenler';
+$('#ana').href = link(BUYUK);
+$('#ana').innerHTML = `<span class="foto"><img src="${gorsel(BUYUK, 1080)}" alt=""></span><span class="etiket"><span><b>${URUN[BUYUK].ad}</b><span class="fiyat">${tl(URUN[BUYUK].fiyat)}</span></span><span class="yuv">${ikon('sag')}</span></span>`;
+$('#serit').innerHTML = ALTTAKILER.map(k => `<a class="mini" href="${link(k)}" target="_top"><span class="foto"><img src="${gorsel(k, 360)}" alt=""></span><span><b>${URUN[k].ad}</b><span class="fiyat">${tl(URUN[k].fiyat)}</span></span><span class="yuv">${ikon('sag')}</span></a>`).join('');
+$('#sayac').innerHTML = ['gün', 'saat', 'dakika', 'saniye'].map(a => `<div><b></b><span>${a}</span></div>`).join('');
+const hane = $$('#sayac b');
+function tik() {
+  const s = Math.floor((BITIS - Date.now()) / 1000);
+  if (s <= 0) { clearInterval(z); $('#sayac').hidden = true; $('#baslik').textContent = BITINCE.baslik; $('#alt').textContent = BITINCE.alt; $('#alt').style.marginBottom = '26px'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => hane[i].textContent = String(Math.floor(v)).padStart(2, '0'));
+}
+const z = setInterval(tik, 1000); tik();
+</script>
+</body>
+</html>

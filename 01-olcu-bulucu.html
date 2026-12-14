@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ölçü bulucu | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.alan{margin-top:28px}.alan>p{font-weight:600;margin-bottom:12px}
+#enler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#enler .hap{padding-inline:4px}
+#yuk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#yuk .hap{flex-direction:column;gap:2px;border-radius:24px;padding:12px 6px}#yuk small{color:var(--muted);font-size:.88rem;font-weight:400}#yuk [aria-pressed=true] small{color:inherit}
+.sonuc{background:var(--sand);border-radius:36px;padding:clamp(18px,2.4vw,32px)}
+.sonuc svg{width:100%;height:auto}.sonuc rect,.sonuc path{transition:all .45s cubic-bezier(.2,.7,.3,1)}.sonuc text{font:600 14px var(--sans);fill:var(--ink)}
+.kutu{background:var(--kart);border-radius:26px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:14px}
+.kutu>div{flex:1 1 240px}.kutu strong{display:block;font:500 clamp(1.7rem,2.6vw,2.2rem)/1.15 var(--sans);letter-spacing:-.015em}.kutu p{color:var(--muted);margin-top:4px;line-height:1.5}
+@media(max-width:560px){.kutu .btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="ic duzen">
+ <div>
+  <h2>Yatağınıza hangi ölçü olur?</h2>
+  <p class="giris">İki dokunuşla öğrenin. Örtünün yanlardan ne kadar sarkacağını da görün.</p>
+  <div class="alan"><p id="l1">Yatağınızın eni</p><div class="haplar" id="enler" role="group" aria-labelledby="l1"></div></div>
+  <div class="alan"><p id="l2">Yatağınızın yüksekliği</p><div class="haplar" id="yuk" role="group" aria-labelledby="l2"></div></div>
+ </div>
+ <div class="sonuc">
+  <svg viewBox="0 0 520 250" role="img" aria-label="Yatağın önden görünümü ve örtünün sarkma payı">
+   <ellipse cx="260" cy="226" rx="226" ry="11" fill="#E3DD98"/>
+   <rect id="baslik" rx="22" fill="#226F54"/><rect id="yatak" rx="8" fill="#FFFFFF"/>
+   <rect id="y1" rx="15" fill="#FFFFFF"/><rect id="y2" rx="15" fill="#FFFFFF"/>
+   <path id="ortu" fill="#87C38F"/><path id="kat" fill="none" stroke="#5FA56A" stroke-width="2" stroke-linecap="round"/><path id="sacak" fill="none" stroke="#87C38F" stroke-width="7" stroke-dasharray="2 3"/>
+   <text id="t1" text-anchor="middle"></text><text id="t2" text-anchor="middle"></text><text id="t3" text-anchor="middle"></text>
+  </svg>
+  <div class="kutu" aria-live="polite"><div><strong id="olcu"></strong><p id="not"></p></div><a class="btn" id="git" target="_top"></a></div>
+ </div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* Sitedeki ürünlerin gerçek ölçüleri (en x boy, cm) */
+const OLCULER = [
+  { en: 160, boy: 230, ad: 'Tek kişilik', url: '/muslin-tek-kisilik-pike-yatak-ortuleri' },
+  { en: 240, boy: 260, ad: 'Çift kişilik', url: '/muslin-cift-kisilik-pike-yatak-ortuleri' }
+];
+const YUKSEKLIK = [['Alçak', 40], ['Standart', 55], ['Yüksek', 70]];
+let en = 160, yuk = 55;
+$('#enler').innerHTML = [90, 100, 120, 140, 150, 160, 180, 200].map(e => `<button class="hap" type="button" data-v="${e}">${e} cm</button>`).join('');
+$('#yuk').innerHTML = YUKSEKLIK.map(([a, v]) => `<button class="hap" type="button" data-v="${v}">${a}<small>${v} cm</small></button>`).join('');
+const yaz = (s, o) => Object.entries(o).forEach(([k, v]) => $(s).setAttribute(k, v));
+function ciz() {
+  isaretle('#enler', en); isaretle('#yuk', yuk);
+  const pay = o => (o.en - en) / 2;
+  /* Her yandan en az 20 cm sarkan ölçülerden yere değmeyen en genişi; yoksa en küçüğü */
+  const uygun = OLCULER.filter(o => pay(o) >= 20);
+  const sec = uygun.filter(o => pay(o) <= yuk).pop() || uygun[0];
+  const p = pay(sec), b = 1.55, cx = 260, yer = 226, g = en * b, h = yuk * b, x = cx - g / 2, y = yer - h, s = Math.min(p, yuk) * b, f = 8;
+  yaz('#baslik', { x: x - 6, y: y - 62, width: g + 12, height: h + 50 });
+  yaz('#yatak', { x, y, width: g, height: h });
+  const yg = g / 2 - 16;
+  yaz('#y1', { x: x + 10, y: y - 34, width: yg, height: 44 }); yaz('#y2', { x: cx + 6, y: y - 34, width: yg, height: 44 });
+  yaz('#ortu', { d: `M${x - f} ${y + s}L${x - 5} ${y + 4}Q${x - 3} ${y - 10} ${x + 14} ${y - 10}H${x + g - 14}Q${x + g + 3} ${y - 10} ${x + g + 5} ${y + 4}L${x + g + f} ${y + s}Z` });
+  yaz('#kat', { d: `M${x + 13} ${y + 8}L${x + 9} ${y + s - 5}M${x + g - 13} ${y + 8}L${x + g - 9} ${y + s - 5}` });
+  yaz('#sacak', { d: `M${x - f} ${y + s + 2}H${x + g + f}` });
+  yaz('#t1', { x: x - 42, y: y + s / 2 + 4 }); yaz('#t2', { x: x + g + 42, y: y + s / 2 + 4 }); yaz('#t3', { x: cx, y: y + Math.max(14, s / 2 + 2) });
+  $('#t1').textContent = $('#t2').textContent = p + ' cm'; $('#t3').textContent = 'Yatak ' + en + ' cm';
+  $('#olcu').textContent = `${sec.en} x ${sec.boy} cm`;
+  $('#not').textContent = p > yuk ? `Her yandan ${p} cm iner ve yere değer. Kenarını içe katlayabilirsiniz.`
+    : p < 25 ? `Her yandan ${p} cm sarkar, yatağın yanı biraz açık kalır.`
+    : `Her yandan ${p} cm sarkar, ` + (p === yuk ? 'tam yer hizasında biter.' : `yere ${yuk - p} cm kala biter.`);
+  $('#git').textContent = sec.ad + ' örtüler'; $('#git').href = SITE + sec.url;
+}
+secince('#enler', v => { en = +v; ciz(); }); secince('#yuk', v => { yuk = +v; ciz(); }); ciz();
+</script>
+</body>
+</html>

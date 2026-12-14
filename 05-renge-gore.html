@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renge göre gez | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.renkler{display:flex;flex-wrap:wrap;justify-content:center;gap:18px clamp(10px,2.4vw,34px);margin:clamp(26px,3vw,38px) 0}
+.renkler button{width:76px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:500}
+.renkler i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 4px var(--kart);transition:transform var(--gec),box-shadow var(--gec)}
+.renkler .koyu i{color:var(--ink)}.renkler svg{opacity:0;transition:opacity var(--gec)}
+.renkler button:hover i{transform:scale(1.06)}.renkler [aria-pressed=true]{font-weight:600}.renkler [aria-pressed=true] i{box-shadow:0 0 0 4px var(--kart),0 0 0 7px var(--kirmizi)}.renkler [aria-pressed=true] svg{opacity:1}
+</style>
+</head>
+<body>
+<main class="ic orta">
+ <h2>Odanızın rengi hangisi?</h2>
+ <p class="giris">Bir renk seçin, o tondaki ürünleri gösterelim.</p>
+ <div class="renkler" id="renkler" role="group" aria-label="Renkler"></div>
+ <div class="urunler" id="liste" aria-live="polite"></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* c: daire rengi, u: ürünler */
+const RENK = [
+  { ad: 'Natural', c: '#E2D6BF', koyu: 1, u: ['bloomLale', 'carsafNatural', 'baklavaNatural', 'kimonoBej'] },
+  { ad: 'Hardal', c: '#D3A23A', koyu: 1, u: ['bloomManolya', 'fitilliHardal', 'econMimoza', 'throwTuruncu'] },
+  { ad: 'Kiremit', c: '#B4533B', u: ['nazarKiremit', 'waffleKiremit', 'bohemKiremit', 'throwTuruncu'] },
+  { ad: 'Pudra', c: '#E0B4AE', koyu: 1, u: ['leylakKiremit', 'carsafPembe', 'kimonoPudra', 'sakuraPembe'] },
+  { ad: 'Mürdüm', c: '#6E4453', u: ['baklavaMurdum', 'carsafMurdum', 'bloomManolyaMurdum', 'geoMurdum'] },
+  { ad: 'Haki', c: '#6F7A55', u: ['baklavaHaki', 'carsafYesil', 'waffleYesil', 'bohemHaki'] },
+  { ad: 'İndigo', c: '#4A607C', u: ['baklavaIndigo', 'kapLacivert', 'geoMavi', 'carsafMavi'] }
+];
+$('#renkler').innerHTML = RENK.map((r, i) => `<button type="button" data-v="${i}" class="${r.koyu ? 'koyu' : ''}"><i style="background:${r.c}">${ikon('tik', 24)}</i>${r.ad}</button>`).join('');
+function sec(i) { isaretle('#renkler', i); $('#liste').innerHTML = RENK[i].u.map(kart).join(''); }
+secince('#renkler', sec); sec(0);
+</script>
+</body>
+</html>

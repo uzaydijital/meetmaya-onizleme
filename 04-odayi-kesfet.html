@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odayı keşfet | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.ust{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.oda{position:relative}.oda>.foto{position:relative;aspect-ratio:16/8.6;border-radius:40px;width:100%}.oda>.foto>img{object-position:0 58%}
+.nokta{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center}
+.nokta i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kart);color:var(--buton-koyu);box-shadow:0 0 0 7px rgba(255,255,255,.4);transition:transform var(--gec),background var(--gec),color var(--gec)}
+.nokta:hover i{transform:scale(1.1)}.nokta[aria-pressed=true] i{background:var(--kirmizi);color:#fff;transform:scale(1.12)}
+.bilgi{background:var(--kart);border-radius:32px;padding:10px;box-shadow:var(--golge)}.bilgi .foto{aspect-ratio:16/10;border-radius:24px}
+.bilgi .yazi{padding:16px 12px 10px}.bilgi p{color:var(--muted);margin:6px 0 16px;line-height:1.5}.bilgi .btn{width:100%}
+@media(min-width:900px){.bilgi{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:320px}.bilgi p{min-height:4.5em}}
+@media(max-width:899px){.oda>.foto{aspect-ratio:1/.86;border-radius:30px}.oda>.foto>img{object-position:26% 50%}.bilgi{margin:-18px 12px 0;position:relative}.ust .haplar{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad);scrollbar-width:none}.ust .hap{flex:none}.ust>div{max-width:100%}}
+</style>
+</head>
+<body>
+<main class="ic">
+ <div class="ust"><h2>Bu odada ne var?</h2><div><div class="haplar" id="adlar" role="group" aria-label="Odadaki parçalar"></div></div></div>
+ <div class="oda">
+  <div class="foto" id="foto"><img id="sahne" alt="Bloom Menekşe yorgan serili yatak odası"></div>
+  <div class="bilgi" aria-live="polite"><span class="foto"><img id="b-img" alt=""></span><div class="yazi"><h3 id="b-ad"></h3><p id="b-not"></p><a class="btn" id="b-git" target="_top"></a></div></div>
+ </div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const m = URUN.bloomMenekse, ham = s => m.img.replace('{s}', s);
+$('#sahne').src = ham(1080);
+/* x, y: fotoğraftaki konum (yüzde) */
+const NOKTA = [
+  { x: 37, y: 62, kisa: 'Yorgan', ad: m.ad, not: '7 katlı, 240 x 260 cm. Krem zemin üstüne menekşe desenli.', k: 'bloomMenekse', img: ham(720) },
+  { x: 38.5, y: 29.5, kisa: 'Yastık kılıfı', ad: URUN.yastik.ad, not: '50 x 70 cm. Düz renkleriyle desenli yorganı dengeler.', k: 'yastik', img: gorsel('yastik') },
+  { x: 28.5, y: 38.5, kisa: 'Arka yüzü', ad: 'Yorganın arka yüzü', not: 'Koyu kırmızı. Çevirin, odanız başka görünsün.', k: 'bloomMenekse', img: m.arka.replace('{s}', 720) },
+  { x: 47, y: 84, kisa: 'Saçaklar', ad: 'Dört kenarı saçaklı', not: 'Saçaklı diğer örtülere de bakın.', url: '/muslin-yatak-ortuleri', yazi: 'Örtüleri gör', img: gorsel('baklavaBej') }
+];
+$('#foto').insertAdjacentHTML('beforeend', NOKTA.map((n, i) => `<button class="nokta" type="button" data-v="${i}" aria-label="${n.ad}"><i>${ikon('arti', 18)}</i></button>`).join(''));
+$('#adlar').innerHTML = NOKTA.map((n, i) => `<button class="hap" type="button" data-v="${i}">${n.kisa}</button>`).join('');
+/* Noktalar, görsel kırpılsa da doğru yerde kalsın */
+function yerlestir() {
+  const f = $('#foto').getBoundingClientRect(), im = $('#sahne'); if (!im.naturalWidth) return;
+  const s = Math.max(f.width / im.naturalWidth, f.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+  const [px, py] = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  $$('.nokta').forEach(b => { const n = NOKTA[b.dataset.v]; b.style.left = (f.width - w) * px + w * n.x / 100 + 'px'; b.style.top = (f.height - h) * py + h * n.y / 100 + 'px'; });
+}
+function ac(i) {
+  const n = NOKTA[i]; isaretle('main', i);
+  $('#b-img').src = n.img; $('#b-ad').textContent = n.ad; $('#b-not').textContent = n.not;
+  $('#b-git').textContent = n.yazi || 'İncele, ' + tl(URUN[n.k].fiyat); $('#b-git').href = n.url ? SITE + n.url : link(n.k);
+}
+secince('main', ac);
+$('#sahne').addEventListener('load', yerlestir); addEventListener('resize', yerlestir); yerlestir(); ac(0);
+</script>
+</body>
+</html>

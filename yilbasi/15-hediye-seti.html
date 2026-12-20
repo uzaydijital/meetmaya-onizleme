@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hediye seti | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:clamp(28px,5vw,80px);align-items:center}@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.alan{margin-top:24px}.alan>p{font-weight:600;margin-bottom:12px}
+.satirlar{margin-top:26px;border-top:1px solid var(--line)}.satirlar a{display:flex;justify-content:space-between;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line)}.satirlar a:hover{color:var(--kirmizi)}
+.son{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}.son strong{display:block;font:500 2.1rem/1.1 var(--sans);letter-spacing:-.015em}.son span{color:var(--muted)}
+@media(max-width:560px){.son .btn{width:100%}}
+.kutu{position:relative;max-width:560px;width:100%;margin:0 auto;padding-top:40px}
+.icinde{display:flex;justify-content:center;padding:0 8%;position:relative}
+.icinde a{flex:0 1 44%;margin:0 -3% -70px;padding:8px;border-radius:26px;background:var(--kart);box-shadow:0 16px 30px -14px rgba(74,28,1,.5);transform:rotate(var(--d)) translateY(var(--k));transition:transform var(--gec);animation:cik .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:var(--g)}.icinde a:hover{transform:rotate(0) translateY(-14px);z-index:3}
+@keyframes cik{from{transform:translateY(150px) scale(.8);opacity:0}}
+.icinde .foto{aspect-ratio:1/1.2}
+.govde{position:relative;z-index:4;height:clamp(150px,24vw,220px);border-radius:12px 12px 40px 40px;background:var(--buton);overflow:hidden}
+.govde .dokuma{margin:0;height:66px;position:absolute;left:0;right:0;bottom:34px;background:none}.govde .dokuma::after{display:none}
+.govde::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;margin-left:-17px;background:var(--sari)}
+.agiz{position:relative;z-index:5;height:34px;margin:0 -10px -6px;border-radius:12px;background:var(--kirmizi)}.agiz::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;margin-left:-17px;background:var(--sari)}.agiz .fy{position:absolute;left:50%;top:-34px;margin-left:-66px;z-index:1}.agiz .fiyonk{width:132px}
+</style>
+</head>
+<body>
+<main class="ic duzen">
+ <div>
+  <h2>Bütçenize göre hediye seti.</h2>
+  <p class="giris">Kime uygun, ne kadar? Gerisini kutuya biz dizdik.</p>
+  <div class="alan"><p id="l1">Ne seviyor?</p><div class="haplar" id="tema" role="group" aria-labelledby="l1"></div></div>
+  <div class="alan"><p id="l2">Bütçeniz</p><div class="haplar" id="butce" role="group" aria-labelledby="l2"></div></div>
+  <div class="satirlar" id="satirlar"></div>
+  <div class="son" aria-live="polite"><div><strong id="toplam"></strong><span id="kargo"></span></div><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp’tan sipariş ver</a></div>
+ </div>
+ <div class="kutu"><div class="icinde" id="icinde"></div><div class="agiz"><span class="fy" data-fiyonk></span></div><div class="govde"><div class="dokuma"></div></div></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* Her temada bölümler var; sete her bölümden en fazla bir ürün girer */
+const TEMA = {
+  uyku: ['Uykusunu', [['kis7', 'duz4', 'baklavaIndigo'], ['yastik'], ['kirlent', 'nazarKirlent']]],
+  banyo: ['Banyo keyfini', [['kimonoPudra', 'kapLacivert'], ['kimonoMavi'], ['kilim', 'pamukPestemal']]],
+  kanepe: ['Kanepede yayılmayı', [['throwTuruncu'], ['cantali'], ['kirlent', 'nazarKirlent'], ['bakliyat']]],
+  bebek: ['Yeni doğan bebeğini', [['kuzu'], ['bebekBattaniye'], ['bebekOrtu']]]
+};
+const BUTCE = [1500, 2500, 4000];
+let tema = 'uyku', butce = 4000;
+/* Bütçeyi aşmayan, 2 veya 3 parçalı en dolu set */
+function kur(t, b) {
+  let iyi = null; const top = s => s.reduce((a, k) => a + URUN[k].fiyat, 0);
+  (function gez(i, s) { if (top(s) > b || s.length > 3) return; if (s.length >= 2 && (!iyi || top(s) > top(iyi))) iyi = s; if (i < TEMA[t][1].length) { gez(i + 1, s); TEMA[t][1][i].forEach(k => gez(i + 1, [...s, k])); } })(0, []);
+  return iyi;
+}
+function ciz() {
+  /* Bir üst bütçe seti değiştirmiyorsa o butonu göstermeye gerek yok */
+  const acik = BUTCE.filter((b, i) => !i || kur(tema, b).join() !== kur(tema, BUTCE[i - 1]).join()); if (!acik.includes(butce)) butce = acik.at(-1);
+  $('#butce').innerHTML = acik.map(b => `<button class="hap" type="button" data-v="${b}">${tl(b)}’ya kadar</button>`).join('');
+  isaretle('#tema', tema); isaretle('#butce', butce);
+  const s = kur(tema, butce), t = s.reduce((a, k) => a + URUN[k].fiyat, 0), o = (s.length - 1) / 2;
+  $('#icinde').innerHTML = s.map((k, i) => `<a href="${link(k)}" target="_top" tabindex="-1" aria-hidden="true" style="--d:${(i - o) * 9}deg;--k:${Math.abs(i - o) * 22}px;--g:${i * .09}s"><span class="foto"><img src="${gorsel(k, 540)}" alt=""></span></a>`).join('');
+  $('#satirlar').innerHTML = s.map(k => `<a href="${link(k)}" target="_top"><span>${URUN[k].ad}</span><span class="fiyat">${tl(URUN[k].fiyat)}</span></a>`).join('');
+  $('#toplam').textContent = tl(t); $('#kargo').textContent = t >= 1800 ? `${s.length} parça, kargo ücretsiz` : `${s.length} parça`;
+  $('#wa').href = waLink('Merhaba, yılbaşı hediyesi için bu seti sipariş etmek istiyorum:\n' + s.map(k => '- ' + URUN[k].ad + ' (' + tl(URUN[k].fiyat) + ')').join('\n') + '\nToplam: ' + tl(t));
+}
+$('#tema').innerHTML = Object.entries(TEMA).map(([v, [ad]]) => `<button class="hap" type="button" data-v="${v}">${ad}</button>`).join('');
+secince('#tema', v => { tema = v; ciz(); }); secince('#butce', v => { butce = +v; ciz(); }); ciz();
+</script>
+</body>
+</html>

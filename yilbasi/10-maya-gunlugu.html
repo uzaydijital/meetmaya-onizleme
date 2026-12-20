@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maya günlüğü | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.ust{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:end;margin-bottom:24px}
+.duzen{display:grid;gap:14px}@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}}
+.one{background:var(--kart);border-radius:36px;padding:10px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;transition:box-shadow var(--gec)}.one:hover,.yz:hover{box-shadow:inset 0 0 0 1px var(--line),var(--golge)}
+.one .foto{aspect-ratio:16/10;border-radius:28px;flex:1 1 auto;min-height:0}.one div{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 14px 12px}.one h3{flex:1 1 240px;font-size:clamp(1.35rem,2vw,1.65rem);text-wrap:balance}
+.liste{display:flex;flex-direction:column;gap:12px}
+.yz{flex:1;display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:18px;align-items:center;background:var(--kart);border-radius:30px;padding:10px 14px 10px 10px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:1.08rem;line-height:1.35;transition:box-shadow var(--gec)}.yz .foto{width:104px;height:96px}.yz .yuv{background:var(--sand);box-shadow:none}.yz:hover .yuv{background:var(--buton);color:#fff}
+.sus{margin-bottom:14px}.son{text-align:center;margin-top:26px}
+@media(max-width:899px){.ust .haplar{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad);scrollbar-width:none}.ust>div{max-width:100%}.ust .hap{flex:none}.yz{grid-template-columns:84px minmax(0,1fr) 44px;gap:14px;font-size:1rem}.yz .foto{width:84px;height:78px}.yz .yuv{width:44px;height:44px}.one .btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="ic">
+ <div class="sus" data-sus="yildiz"></div>
+ <div class="ust"><h2>Yeni yıla hazırlık yazıları</h2><div><div class="haplar" id="sek" role="group" aria-label="Konular"></div></div></div>
+ <div class="duzen"><a class="one" id="one" target="_top"></a><div class="liste" id="liste"></div></div>
+ <div class="son"><a class="btn sade" id="hepsi" target="_top">Bütün yazılar</a></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const YAZI = {"Kış uykusu": [["Kışın Hangi Yorgan Kullanılmalı?", "kisin-hangi-yorgan-kullanilmali", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/aa61cee2-e026-4923-9d50-4f64f593e123/image_720.jpg"], ["Müslin Yorgan Kışın Kullanılır mı?", "muslin-yorgan-kisin-kullanilir-mi", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/e764d9fd-289f-43bc-a370-769eccee4c27/image_720.jpg"], ["Müslinde Kat Sayısı Neyi Anlatır?", "muslinde-kat-sayisi-neyi-anlatir", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/d241dfaf-4d26-4492-b074-268ed48cfde6/image_720.jpg"], ["Müslin Çarşaf Terletir mi?", "muslin-carsaf-terletir-mi", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/ed9297a1-b867-4c1f-8d8e-712fa32dd3d6/image_720.jpg"], ["Müslin Yatak Örtüsü mü Pike mi?", "muslin-yatak-ortusu-mu-pike-mi", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/01230659-8cf9-4dc6-a071-8dd500213330/image_720.jpg"]], "Misafir odası": [["Yatak Odasında Katmanlı Yatak Nasıl Hazırlanır?", "katmanli-yatak-dekorasyonu", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/77f3af25-c9c1-44a8-887b-255b75d4ac6d/image_720.jpg"], ["Küçük Evlerde Ev Tekstili Nasıl Saklanır?", "ev-tekstili-nasil-saklanir", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/12591bf0-3821-4e3f-90b3-d3f8f2a6b5bd/image_720.jpg"], ["Yorgan Temizliği Nasıl Yapılmalı?", "yorgan-temizligi-nasil-yapilmali", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/c1430e34-6a50-41dd-8469-6cb556135640/image_720.jpg"], ["Waffle Yatak Örtüsü Nedir?", "waffle-yatak-ortusu", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/c269acff-8aa2-40a5-82c7-e353be67b129/image_720.jpg"], ["Jakarlı Müslin Nedir?", "jakarli-muslin", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/26d31719-804d-49eb-afe6-bdc3461eeec2/image_720.jpg"]], "Hediye seçimi": [["Kapüşonlu Bornoz mu Klasik Bornoz mu?", "kapusonlu-bornoz-mu-klasik-bornoz-mu", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/fd1a59a0-0b5f-472c-bc4b-e6e556aeda13/image_720.jpg"], ["Müslin Peştemal mi Havlu mu?", "muslin-pestemal-mi-havlu-mu", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/700d38b3-6564-4ceb-a987-2cb527a25fa3/image_720.jpg"], ["Bebek Yorganı Nasıl Seçilir?", "bebek-yorgani-nasil-secilir", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/4c575cb3-8223-45b2-9682-f53bfd46df54/image_720.jpg"], ["Bebek Battaniyesi Kaç Katlı Olmalı?", "bebek-battaniyesi-kac-katli-olmali", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/1b9685b1-d6c0-41db-9573-4a6041ab3b9f/image_720.jpg"], ["Müslin Çarşaf mı Pamuk Saten Çarşaf mı?", "muslin-carsaf-mi-pamuk-saten-mi", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/69b3193c-c088-49a3-bdd6-d53ec8745815/image_720.jpg"]], "Bakım": [["Müslin Bornoz Nasıl Yıkanır?", "muslin-bornoz-nasil-yikanir", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/b0e88f61-9da2-4985-af49-9aac32632fc4/image_720.jpg"], ["Müslin Kumaş Neden Buruşur?", "muslin-kumas-neden-burusur", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/cade3384-2e98-405a-9701-252c176135da/image_720.jpg"], ["Müslin Bebek Ürünleri Nasıl Yıkanır?", "muslin-bebek-urunleri-nasil-yikanir", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/b1a98e81-7d94-4ef7-86ee-929658aafe0e/image_720.jpg"], ["Müslin Bornoz Su Emer mi?", "muslin-bornoz-su-emer-mi", "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/007d50ec-879c-4119-8823-8a092307e2b2/image_720.jpg"]]};
+$('#hepsi').href = SITE + '/blog';
+$('#sek').innerHTML = Object.keys(YAZI).map(k => `<button class="hap" type="button" data-v="${k}">${k}</button>`).join('');
+function sec(k) {
+  isaretle('#sek', k); const [[t, s, g], ...d] = YAZI[k].slice(0, 5);
+  $('#one').href = SITE + '/blog/' + s; $('#one').innerHTML = `<span class="foto"><img src="${g}" alt=""></span><div><h3>${t}</h3><span class="btn">Yazıyı oku</span></div>`;
+  $('#liste').innerHTML = d.map(([t, s, g]) => `<a class="yz" href="${SITE}/blog/${s}" target="_top"><span class="foto"><img src="${g}" alt=""></span>${t}<span class="yuv">${ikon('sag')}</span></a>`).join('');
+}
+secince('#sek', sec); sec('Kış uykusu');
+</script>
+</body>
+</html>

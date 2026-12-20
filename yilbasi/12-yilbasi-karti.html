@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı kartı | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:clamp(28px,5vw,80px);align-items:center}@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1fr) minmax(0,440px)}}
+.alan{margin-top:22px}.alan label,.alan p{display:block;font-weight:600;margin-bottom:10px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#motif .hap{min-height:56px;padding-inline:16px}#motif svg{height:30px;width:auto}
+#renk button{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px var(--line)}#renk [aria-pressed=true]{box-shadow:0 0 0 3px var(--kart),0 0 0 6px var(--buton)}
+.hazir{margin-top:10px}.hazir .hap{min-height:44px;font-size:.95rem;background:var(--sand);box-shadow:none}.hazir .hap:hover{background:var(--clay)}
+canvas{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 24px 50px -24px rgba(137,51,2,.5);transform:rotate(1.6deg)}.kart2{padding:8px}
+.islem{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}@media(max-width:560px){.islem .btn{width:100%}.alan.iki:first-of-type{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="ic duzen">
+ <div>
+  <h2>Yılbaşı kartınızı yazın.</h2>
+  <p class="giris">Hazır olunca görsel olarak indirin, hediyeye ekleyin ya da telefondan gönderin.</p>
+  <div class="alan iki"><div><p id="l1">Motif</p><div class="haplar" id="motif" role="group" aria-labelledby="l1"></div></div><div><p id="l2">Renk</p><div class="haplar" id="renk" role="group" aria-labelledby="l2"></div></div></div>
+  <div class="alan iki"><div><label for="kime">Kime</label><input class="girdi" id="kime" maxlength="22" autocomplete="off" placeholder="Canım annem"></div><div><label for="kimden">Kimden</label><input class="girdi" id="kimden" maxlength="22" autocomplete="off" placeholder="Adınız"></div></div>
+  <div class="alan"><label for="mesaj">Mesajınız</label><textarea class="girdi" id="mesaj" rows="3" maxlength="140"></textarea>
+   <div class="haplar hazir" id="hazir" role="group" aria-label="Hazır mesajlar"></div></div>
+  <div class="islem"><button class="btn" type="button" id="indir">Kartı indir</button><button class="btn sade" type="button" id="paylas" hidden>Kartı gönder</button></div>
+ </div>
+ <div class="kart2"><canvas id="tuval" width="1080" height="1440" role="img"></canvas></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const MOTIF = { yildiz: ['Yıldız', YILDIZ], geyik: ['Geyik', GEYIK], cam: ['Çam', CAM] };
+/* zemin, desen, yazı, yazı zemini */
+const RENK = { kiremit: ['#893302', '#F3DCAF', '#893302', '#FFFFFF'], krem: ['#F3DCAF', '#B1652B', '#893302', '#FFFFFF'], sari: ['#FBC107', '#893302', '#893302', '#FFFFFF'], zeytin: ['#ADAC33', '#FFFFFF', '#893302', '#FFFFFF'] };
+const HAZIR = { 'Sıcacık bir yıl': 'Yeni yılın sıcacık, sakin ve sevdiklerinle dolu geçsin.', 'Yeni evinize': 'Yeni evinizdeki ilk yılbaşınız kutlu olsun. Hep birlikte, hep sıcak.', 'Uzaktakine': 'Bu yıl yanında değilim ama bu paketi açarken aklım sende. Mutlu yıllar.' };
+let motif = 'yildiz', renk = 'kiremit';
+$('#motif').innerHTML = Object.entries(MOTIF).map(([v, [ad, m]]) => `<button class="hap" type="button" data-v="${v}" aria-label="${ad}"><svg viewBox="0 0 ${m[0].length} 15" aria-hidden="true"><path fill="currentColor" d="${ilmek(m)}"/></svg></button>`).join('');
+$('#renk').innerHTML = Object.entries(RENK).map(([v, [a, b]]) => `<button type="button" data-v="${v}" aria-label="${{ kiremit: 'Kiremit', krem: 'Krem', sari: 'Sarı', zeytin: 'Zeytin' }[v]}" style="--a:${a};--b:${b}"></button>`).join('');
+$('#hazir').innerHTML = Object.keys(HAZIR).map(k => `<button class="hap" type="button" data-v="${k}">${k}</button>`).join('');
+$('#mesaj').value = HAZIR['Sıcacık bir yıl'];
+const t = $('#tuval'), c = t.getContext('2d');
+function satirla(metin, en) {
+  const out = []; metin.split('\n').forEach(p => { let s = ''; p.split(/\s+/).forEach(k => { const d = s ? s + ' ' + k : k; if (s && c.measureText(d).width > en) { out.push(s); s = k; } else s = d; }); out.push(s); }); return out;
+}
+function ciz() {
+  isaretle('#motif', motif); isaretle('#renk', renk);
+  const [zemin, desen, yazi, orta] = RENK[renk], m = MOTIF[motif][1], W = 1080, H = 1440;
+  c.fillStyle = zemin; c.fillRect(0, 0, W, H); c.fillStyle = desen;
+  /* Dokuma: motif ile yıldız dönüşümlü, dama düzeninde */
+  const b = 9, adim = 180;
+  for (let r = 0; r < 8; r++) for (let s = 0; s < 6; s++) { const k = (r + s) % 2 ? YILDIZ : m, w = k[0].length * b; c.fill(new Path2D(ilmek(k, s * adim + (adim - w) / 2, r * adim + (adim - 15 * b) / 2, b))); }
+  c.fillStyle = orta; c.beginPath(); c.roundRect(130, 310, 820, 820, 60); c.fill();
+  c.strokeStyle = zemin === '#F3DCAF' ? desen : zemin; c.lineWidth = 5; c.setLineDash([16, 12]); c.beginPath(); c.roundRect(160, 340, 760, 760, 40); c.stroke(); c.setLineDash([]);
+  c.fillStyle = yazi; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const kime = $('#kime').value.trim(), kimden = $('#kimden').value.trim(), msj = $('#mesaj').value.trim();
+  if (kime) { c.font = '600 46px "DM Sans"'; c.fillText(kime + ',', 540, 440); }
+  let boy = 62, sat; do { boy -= 2; c.font = `500 ${boy}px "DM Sans"`; sat = satirla(msj, 640); } while (sat.length * boy * 1.32 > 420 && boy > 34);
+  sat.forEach((s, i) => c.fillText(s, 540, 725 + (i - (sat.length - 1) / 2) * boy * 1.32));
+  if (kimden) { c.font = '500 42px "DM Sans"'; c.fillText(kimden, 540, 1010); }
+  t.setAttribute('aria-label', 'Kart önizlemesi: ' + [kime, msj, kimden].filter(Boolean).join(', '));
+}
+secince('#motif', v => { motif = v; ciz(); }); secince('#renk', v => { renk = v; ciz(); }); secince('#hazir', v => { $('#mesaj').value = HAZIR[v]; ciz(); });
+['#kime', '#kimden', '#mesaj'].forEach(s => $(s).addEventListener('input', ciz));
+const dosya = () => new Promise(r => t.toBlob(b => r(new File([b], 'yilbasi-karti.png', { type: 'image/png' })), 'image/png'));
+$('#indir').onclick = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await dosya()); a.download = 'yilbasi-karti.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+/* Telefonda doğrudan gönderme; destek yoksa buton görünmez */
+if (navigator.canShare && navigator.canShare({ files: [new File(['a'], 'a.png', { type: 'image/png' })] })) { $('#paylas').hidden = false; $('#paylas').onclick = async () => { try { await navigator.share({ files: [await dosya()] }); } catch (e) { if (e.name !== 'AbortError') $('#indir').click(); } }; }
+ciz(); Promise.all([500, 600].map(k => document.fonts.load(k + ' 40px "DM Sans"', 'ğşıİ a'))).then(ciz);
+</script>
+</body>
+</html>

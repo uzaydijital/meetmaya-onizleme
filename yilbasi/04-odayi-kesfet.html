@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı odası | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:0}
+.foto.sahne{position:relative;aspect-ratio:1/1;border-radius:clamp(30px,3.4vw,44px)}.sahne>img{object-position:50% 40%}
+.nokta{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center}
+.nokta i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kart);color:var(--buton-koyu);box-shadow:0 0 0 7px rgba(255,255,255,.45);transition:transform var(--gec),background var(--gec),color var(--gec)}
+.nokta:hover i{transform:scale(1.1)}.nokta[aria-pressed=true] i{background:var(--buton);color:#fff;transform:scale(1.12)}
+.haplar{margin:22px 0}
+.bilgi .foto{aspect-ratio:16/10}.bilgi h3{margin-top:20px}.bilgi p{color:var(--muted);margin:6px 0 18px;max-width:44ch}
+@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,4.4vw,72px);align-items:center}.bilgi p{min-height:3.2em}}
+@media(max-width:899px){.yan{display:contents}.yan h2{order:-1;margin-bottom:20px}.haplar .hap{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<main class="ic duzen">
+ <div class="foto sahne" id="foto"><img id="sahne" alt="Çam ağacının yanında Kış Desenli yorgan serili yatak"></div>
+ <div class="yan">
+  <h2>Yılbaşı odasında ne var?</h2>
+  <div class="haplar" id="adlar" role="group" aria-label="Odadaki parçalar"></div>
+  <div class="bilgi" aria-live="polite"><span class="foto"><img id="b-img" alt=""></span><h3 id="b-ad"></h3><p id="b-not"></p><a class="btn" id="b-git" target="_top"></a></div>
+ </div>
+</main>
+<script src="ortak.js"></script>
+<script>
+$('#sahne').src = KIS.yatak(1080);
+/* x, y: fotoğraftaki konum (yüzde) */
+const NOKTA = [
+  { x: 36, y: 60, kisa: 'Desen', ad: URUN.kis7.ad, not: 'Geyik, çam ve dağ evi desenli. 7 katlı, 240 x 260 cm.', k: 'kis7', img: KIS.yakin(720) },
+  { x: 50, y: 48.5, kisa: 'Arka yüzü', ad: 'Çevirince başka bir yorgan', not: 'İki yüzü de kullanılır, arkasında renkler yer değiştirir.', k: 'kis7', img: KIS.arka(720) },
+  { x: 62, y: 76, kisa: 'Saçaklar', ad: 'Dört kenarı saçaklı', not: 'Nevresim istemez, koltuğa atınca da güzel durur.', k: 'kis7', img: KIS.sacak(720) },
+  { x: 58, y: 40.5, kisa: 'Yastık kılıfı', ad: URUN.yastik.ad, not: '50 x 70 cm. Düz renkleri desenli yorganı dengeler.', k: 'yastik', img: gorsel('yastik') }
+];
+$('#foto').insertAdjacentHTML('beforeend', NOKTA.map((n, i) => `<button class="nokta" type="button" data-v="${i}" aria-label="${n.kisa}"><i>${ikon('arti', 18)}</i></button>`).join(''));
+$('#adlar').innerHTML = NOKTA.map((n, i) => `<button class="hap" type="button" data-v="${i}">${n.kisa}</button>`).join('');
+function yerlestir() {
+  const f = $('#foto').getBoundingClientRect(), im = $('#sahne'); if (!im.naturalWidth) return;
+  const s = Math.max(f.width / im.naturalWidth, f.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+  const [px, py] = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  $$('.nokta').forEach(b => { const n = NOKTA[b.dataset.v]; b.style.left = (f.width - w) * px + w * n.x / 100 + 'px'; b.style.top = (f.height - h) * py + h * n.y / 100 + 'px'; });
+}
+function ac(i) {
+  const n = NOKTA[i]; isaretle('main', i);
+  $('#b-img').src = n.img; $('#b-ad').textContent = n.ad; $('#b-not').textContent = n.not;
+  $('#b-git').textContent = 'İncele, ' + tl(URUN[n.k].fiyat); $('#b-git').href = link(n.k);
+}
+secince('main', ac);
+$('#sahne').addEventListener('load', yerlestir); addEventListener('resize', yerlestir); yerlestir(); ac(0);
+</script>
+</body>
+</html>

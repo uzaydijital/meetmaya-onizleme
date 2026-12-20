@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takım oluşturucu | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:24px clamp(24px,3.4vw,48px);margin-top:clamp(24px,3vw,36px)}
+@media(min-width:960px){.duzen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kolaj{display:grid;grid-template:minmax(0,1.9fr) minmax(0,1fr)/minmax(0,1.35fr) minmax(0,1fr);gap:10px;aspect-ratio:1/1}
+.kolaj .foto{border-radius:26px;min-height:0;transition:opacity var(--gec)}.kolaj .foto:first-child{grid-column:1/-1}.kolaj .yok{opacity:.25}
+.sekme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sand);border-radius:99px;padding:6px}
+.sekme button{min-height:48px;border-radius:99px;font-weight:500;transition:background var(--gec)}.sekme [aria-pressed=true]{background:var(--kart);font-weight:600;box-shadow:0 4px 14px -6px rgba(137,51,2,.3)}
+.secenek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.secenek button{position:relative;display:flex;flex-direction:column;text-align:left;padding:6px 6px 12px;border-radius:24px;background:var(--kart);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--gec),background var(--gec)}
+.secenek button:hover{background:var(--sand)}.secenek [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--buton);background:var(--sand)}
+.secenek .foto{aspect-ratio:1/.92;width:100%;margin-bottom:10px}.secenek b{font-weight:500;line-height:1.3;font-size:.95rem;padding:0 6px;margin-bottom:2px}.secenek .fiyat{padding:0 6px;margin-top:auto;font-size:.95rem}
+.secenek i{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--kirmizi);color:#fff;display:none;place-items:center}.secenek [aria-pressed=true] i{display:grid}
+.ozet{background:var(--sand);border-radius:36px;padding:clamp(16px,2vw,24px);display:grid;gap:12px}
+@media(min-width:960px){.ozet{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(230px,1.1fr);align-items:center}}
+.ozet{position:relative;background:linear-gradient(var(--sari) 0 14px,var(--sand) 14px);padding-top:44px;margin-top:18px}.ozet>.fy{position:absolute;left:50%;top:-30px;margin-left:-48px}.ozet .fiyonk{width:96px}
+.parca{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:12px;align-items:center;background:var(--kart);border-radius:24px;padding:10px;min-height:76px}
+.parca .foto{width:56px;height:56px;border-radius:16px}.parca b{display:block;font-weight:500;line-height:1.3;font-size:.95rem}.parca .fiyat{font-size:.95rem}
+.parca .yuv{width:40px;height:40px;background:var(--sand);box-shadow:none}
+.para{text-align:center;padding:4px}.para strong{display:block;font:500 2rem/1.1 var(--sans);letter-spacing:-.015em;font-variant-numeric:tabular-nums;margin:2px 0 12px}.para span{color:var(--muted);font-size:.95rem}.para .btn{width:100%;padding-inline:16px}
+@media(max-width:480px){.secenek{gap:8px}.secenek b,.secenek .fiyat{font-size:.88rem}}
+</style>
+</head>
+<body>
+<main class="ic">
+ <h2>Hediye takımını siz kurun.</h2>
+ <p class="giris">Örtüyü seçin, çarşaf ve kırlentle tamamlayın.</p>
+ <div class="duzen">
+  <div class="kolaj"><span class="foto"><img id="g-ortu" alt=""></span><span class="foto"><img id="g-carsaf" alt=""></span><span class="foto"><img id="g-yastik" alt=""></span></div>
+  <div><div class="sekme" id="sekme" role="group" aria-label="Parça"></div><div class="secenek" id="secenek"></div></div>
+  <div class="ozet"><span class="fy" data-fiyonk="koyu"></span><div class="parca" id="p-ortu"></div><div class="parca" id="p-carsaf"></div><div class="parca" id="p-yastik"></div>
+   <div class="para" aria-live="polite"><span id="adet"></span><strong id="toplam"></strong><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp’tan sipariş ver</a></div></div>
+ </div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const GRUP = {
+  ortu: { ad: 'Örtü', u: ['kis7', 'bloomMenekse', 'bloomLale', 'gul4', 'geoMurdum', 'baklavaIndigo'] },
+  carsaf: { ad: 'Çarşaf', u: ['carsafNatural', 'carsafMavi', 'carsafYesil', 'carsafMurdum', 'carsafPembe'] },
+  yastik: { ad: 'Kırlent', u: ['kirlent', 'yastik', 'nazarKirlent'] }
+};
+const secim = { ortu: 'kis7', carsaf: 'carsafNatural', yastik: 'kirlent' };
+let acik = 'ortu';
+$('#sekme').innerHTML = Object.entries(GRUP).map(([g, v]) => `<button type="button" data-v="${g}">${v.ad}</button>`).join('');
+function sekme(g) {
+  acik = g; isaretle('#sekme', g);
+  $('#secenek').innerHTML = GRUP[g].u.map(k => `<button type="button" data-v="${k}"><span class="foto"><img src="${gorsel(k, 360)}" alt=""></span><b>${URUN[k].ad}</b><span class="fiyat">${tl(URUN[k].fiyat)}</span><i>${ikon('tik', 16)}</i></button>`).join('');
+  ciz();
+}
+function ciz() {
+  isaretle('#secenek', secim[acik]);
+  for (const g in GRUP) {
+    const k = secim[g], im = $('#g-' + g);
+    if (k && im.dataset.k !== k) { im.src = gorsel(k, 1080); im.alt = URUN[k].ad; im.dataset.k = k; }
+    im.parentNode.classList.toggle('yok', !k);
+    $('#p-' + g).innerHTML = k
+      ? `<a class="foto" href="${link(k)}" target="_top" tabindex="-1" aria-hidden="true"><img src="${gorsel(k, 180)}" alt=""></a><a href="${link(k)}" target="_top"><b>${URUN[k].ad}</b><span class="fiyat">${tl(URUN[k].fiyat)}</span></a><button class="yuv" type="button" data-cikar="${g}" aria-label="${URUN[k].ad} ürününü çıkar">${ikon('carpi', 18)}</button>`
+      : `<span class="foto"></span><span class="fiyat">${GRUP[g].ad} eklenmedi</span><button class="yuv" type="button" data-ekle="${g}" aria-label="${GRUP[g].ad} ekle">${ikon('arti', 18)}</button>`;
+  }
+  const s = Object.values(secim).filter(Boolean), t = s.reduce((a, k) => a + URUN[k].fiyat, 0);
+  $('#adet').textContent = s.length ? s.length + ' parça' + (t >= 1800 ? ', kargo ücretsiz' : '') : 'Henüz parça seçmediniz';
+  $('#toplam').textContent = tl(t); $('#wa').hidden = !s.length;
+  $('#wa').href = waLink('Merhaba, yılbaşı hediyesi için bu takımı sipariş etmek istiyorum:\n' + s.map(k => '- ' + URUN[k].ad + ' (' + tl(URUN[k].fiyat) + ')').join('\n') + '\nToplam: ' + tl(t));
+}
+secince('#sekme', sekme); secince('#secenek', k => { secim[acik] = k; ciz(); });
+$('.ozet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cikar) { secim[b.dataset.cikar] = null; ciz(); } else { secim[b.dataset.ekle] = GRUP[b.dataset.ekle].u[0]; sekme(b.dataset.ekle); } });
+sekme('ortu');
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hediye bulucu | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.kim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,24px);max-width:760px;margin:0 auto 28px}.sus{max-width:760px;margin:20px auto 0}
+.kim button{padding-top:var(--bos,30px)}.kim button:nth-child(2){--bos:58px}.kim button:nth-child(3){--bos:40px}.kim button:nth-child(4){--bos:66px}.kim .aski{width:100%;max-width:132px;--ip:calc(var(--bos,30px) + 26px)}
+.kim button{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:500;line-height:1.25}
+.kim .foto{width:100%;max-width:132px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px var(--kart);transition:box-shadow var(--gec),transform var(--gec)}
+.kim button:hover .foto{transform:scale(1.03)}.kim [aria-pressed=true]{font-weight:600}.kim [aria-pressed=true] .foto{box-shadow:0 0 0 4px var(--kart),0 0 0 7px var(--kirmizi)}
+.urunler{margin-top:clamp(28px,3vw,40px)}.alt{margin-top:22px;color:var(--muted)}
+@media(max-width:480px){.kim{gap:16px}.kim button{font-size:.93rem}.kim .foto{box-shadow:0 0 0 3px var(--kart)}.kim [aria-pressed=true] .foto{box-shadow:0 0 0 3px var(--kart),0 0 0 6px var(--kirmizi)}.hap{padding-inline:15px}}
+</style>
+</head>
+<body>
+<main class="ic orta">
+ <h2>Yılbaşı hediyesi kime?</h2>
+ <div class="sus" data-sus="yildiz"></div>
+ <div class="kim" id="kim" role="group" aria-label="Kime"></div>
+ <div class="haplar" id="butce" role="group" aria-label="Bütçe"><button class="hap" type="button" data-v="1000">1.000 ₺ altı</button><button class="hap" type="button" data-v="2000">2.000 ₺ altı</button><button class="hap" type="button" data-v="0">Hepsi</button></div>
+ <div class="urunler" id="liste" aria-live="polite"></div>
+ <p class="alt" id="alt"></p>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* ad, yuvarlak görsel, öneriler (ortak.js içindeki ürün adları) */
+const KIM = {
+  anne: ['Annem', 'sakura4', ['nazarKirlent', 'kirlent', 'yastik', 'throwMavi', 'kimonoPudra', 'duz4', 'sakura4', 'kis7', 'gul7', 'leylakKiremit']],
+  es: ['Eşim', 'kimonoBej', ['pamukPestemal', 'kapLacivert', 'kimonoMavi', 'kimonoBej', 'kilim', 'throwTuruncu', 'kis7', 'baklavaIndigo', 'softMurdum']],
+  bebek: ['Minikler', 'kuzu', ['bebekOrtu', 'bebekBattaniye', 'kuzu', 'flamingo', 'devekusu']],
+  arkadas: ['Arkadaşım', 'incir', ['bakliyat', 'nazarKirlent', 'pamukPestemal', 'throwTurkuaz', 'throwTuruncu', 'incir', 'vespa', 'balik', 'karpuz', 'kimonoBej', 'waffle', 'baklavaIndigo']]
+};
+let kim = 'anne', butce = 2000;
+$('#kim').innerHTML = Object.entries(KIM).map(([v, [ad, g]]) => `<button type="button" data-v="${v}"><span class="aski"><span class="foto"><img src="${gorsel(g, 360)}" alt=""></span></span>${ad}</button>`).join('');
+function goster() {
+  isaretle('#kim', kim); isaretle('#butce', butce);
+  const uy = KIM[kim][2].filter(k => URUN[k].fiyat < (butce || Infinity)).sort((a, b) => URUN[b].fiyat - URUN[a].fiyat).slice(0, 4);
+  $('#liste').innerHTML = uy.map(kart).join('');
+  $('#alt').textContent = uy.some(k => URUN[k].fiyat >= 1800) ? '1.800 ₺ ve üzeri siparişte kargo ücretsiz.' : 'Sepet 1.800 ₺’yi geçince kargo ücretsiz.';
+}
+secince('#kim', v => { kim = v; goster(); }); secince('#butce', v => { butce = +v; goster(); }); goster();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı takvimi | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.duzen{display:grid;gap:clamp(24px,4vw,60px);margin-top:clamp(24px,3vw,36px)}@media(min-width:960px){.duzen{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
+.kapilar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:1400px}@media(max-width:560px){.kapilar{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.kapi{position:relative;aspect-ratio:1/1.06;border-radius:22px;background:var(--clay)}
+.kapi .foto{position:absolute;inset:0;border-radius:22px;visibility:hidden}.kapi.acik .foto{visibility:visible}
+.kapak{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--z);color:var(--y);display:grid;place-content:center;transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .3s .45s}
+.kapak svg{position:absolute;width:78%;height:auto;left:11%;top:50%;transform:translateY(-50%);opacity:.2}
+.kapak b{position:relative;font:500 clamp(1.9rem,3.4vw,2.8rem)/1 var(--sans);font-variant-numeric:tabular-nums}
+.kapi.acik .kapak{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.kapi.bugun:not(.acik){box-shadow:0 0 0 4px var(--kart),0 0 0 8px var(--sari)}.kapi[aria-pressed=true]{box-shadow:0 0 0 3px var(--kart),0 0 0 6px var(--buton)}
+.kapi:not(.acik):hover .kapak{transform:rotateY(-14deg)}
+.ic3{background:var(--sand);border-radius:36px;padding:clamp(12px,1.4vw,18px);text-align:center;min-height:430px;display:flex;flex-direction:column}
+.ic3 .foto{aspect-ratio:1/.86;border-radius:26px}.ic3 .m{padding:20px 12px 10px;margin:auto 0}.ic3 p{color:var(--muted);margin:4px auto 18px;max-width:34ch}.ic3 .fiyonk{margin:0 auto 18px;width:110px}
+</style>
+</head>
+<body>
+<main class="ic">
+ <h2>Yılbaşına kadar her gün bir kapı.</h2>
+ <p class="giris" id="alt"></p>
+ <div class="duzen"><div class="kapilar" id="kapilar"></div><div class="ic3" id="icerik" aria-live="polite"></div></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* AYARLAR: gün ve o gün kapıdan çıkan ürün (ortak.js içindeki ürün adları) */
+const AY = 'Aralık';
+const KAPI = [[20, 'kilim'], [21, 'bebekBattaniye'], [22, 'throwTuruncu'], [23, 'kirlent'], [24, 'kis7'], [25, 'kimonoPudra'], [26, 'yastik'], [27, 'kuzu'], [28, 'baklavaIndigo'], [29, 'incir'], [30, 'bakliyat'], [31, 'bloomMenekse']];
+const RENK = [['#893302', '#F3DCAF'], ['#F3DCAF', '#893302'], ['#FBC107', '#893302'], ['#B1652B', '#FFFFFF'], ['#ADAC33', '#4A1C01']], MOTIF = [YILDIZ, CAM, GEYIK];
+/* Bugün, Türkiye saatiyle. Denemek için adresin sonuna ?gun=31 eklenebilir */
+const dene = +new URLSearchParams(location.search).get('gun'), tr = new Date(Date.now() + 108e5), aralik = Date.UTC(2026, 11, 1);
+const BUGUN = dene || Math.floor((tr - aralik) / 864e5) + 1, ANAHTAR = 'maya-takvim-2026';
+let acik = []; try { acik = JSON.parse(localStorage.getItem(ANAHTAR)) || []; } catch (e) {}
+acik = acik.filter(g => g <= BUGUN);
+$('#kapilar').innerHTML = KAPI.map(([g], i) => { const [z, y] = RENK[(i * 2 + Math.floor(i / 4)) % 5], m = MOTIF[i % 3]; return `<button class="kapi" type="button" data-v="${g}" style="--z:${z};--y:${y}"><span class="foto"></span><span class="kapak"><svg viewBox="0 0 ${m[0].length} 15" aria-hidden="true"><path fill="currentColor" d="${ilmek(m)}"/></svg><b>${g}</b></span></button>`; }).join('');
+$('#alt').textContent = BUGUN > 31 ? 'Bütün kapılar açıldı, kaçırdıklarınıza bakın.' : BUGUN < KAPI[0][0] ? `İlk kapı ${KAPI[0][0]} ${AY}’ta açılıyor.` : 'Bugünün kapısı sarı çerçeveli. Geçen günlerin kapılarını da açabilirsiniz.';
+function durum() {
+  $$('.kapi').forEach((b, i) => {
+    const [g, k] = KAPI[i], a = acik.includes(g); b.classList.toggle('acik', a); b.classList.toggle('bugun', g === BUGUN);
+    b.setAttribute('aria-label', `${g} ${AY}` + (a ? ', ' + URUN[k].ad : g > BUGUN ? ', henüz kapalı' : ', kapıyı aç'));
+    if (a && !b.querySelector('img')) b.querySelector('.foto').innerHTML = `<img src="${gorsel(k, 360)}" alt="">`;
+  });
+}
+function bak(g) {
+  g = +g; const k = KAPI.find(x => x[0] === g)[1]; isaretle('#kapilar', g);
+  if (g > BUGUN) { $('#icerik').innerHTML = `<div class="m">${fiyonk()}<h3>${g} ${AY}’ta açılacak</h3><p>${g - BUGUN === 1 ? 'Yarın' : (g - BUGUN) + ' gün sonra'} yeniden uğrayın.</p></div>`; return; }
+  if (!acik.includes(g)) { acik.push(g); try { localStorage.setItem(ANAHTAR, JSON.stringify(acik)); } catch (e) {} }
+  durum();
+  $('#icerik').innerHTML = `<span class="foto"><img src="${gorsel(k)}" alt=""></span><div class="m"><h3>${URUN[k].ad}</h3><p>${g} ${AY} kapısından çıktı, ${tl(URUN[k].fiyat)}</p><a class="btn" href="${link(k)}" target="_top">Ürünü incele</a></div>`;
+}
+durum();
+const son = acik.length ? Math.max(...acik) : 0;
+if (son) bak(son); else $('#icerik').innerHTML = `<div class="m">${fiyonk()}<h3>Bir kapı seçin</h3><p>Her kapının ardında başka bir ürün var.</p></div>`;
+secince('#kapilar', bak);
+</script>
+</body>
+</html>

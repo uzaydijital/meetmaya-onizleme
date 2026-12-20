@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hediye kurası | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.kur{background:var(--sand);border-radius:clamp(30px,3.6vw,44px);padding:clamp(20px,3vw,44px);display:grid;gap:clamp(24px,4vw,56px);margin-top:clamp(24px,3vw,36px)}
+@media(min-width:900px){.kur{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}form .btn{padding-inline:24px}
+.kur label,.kur .et{display:block;font-weight:600;margin-bottom:10px}
+#adlar{margin:16px 0 22px;min-height:48px}#adlar .hap{padding-right:10px}#adlar svg{opacity:.75}
+.not{color:var(--muted);margin-top:12px}
+.kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.paket{position:relative;aspect-ratio:1/1;border-radius:24px;background:linear-gradient(90deg,transparent calc(50% - 8px),var(--sari) 0 calc(50% + 8px),transparent 0),var(--buton);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:10px;margin-top:20px;transition:transform var(--gec)}
+.paket:nth-child(3n+2){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--clay) 0 calc(50% + 8px),transparent 0),var(--kirmizi)}.paket:nth-child(3n){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--buton) 0 calc(50% + 8px),transparent 0),var(--zeytin)}
+.paket:hover{transform:translateY(-4px)}.paket .fiyonk{position:absolute;left:50%;top:-24px;width:78px;margin-left:-39px}
+.paket b{position:relative;background:var(--kart);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.paket.bakti{opacity:.55}
+.sonuc{text-align:center;background:var(--kart);border-radius:32px;padding:clamp(24px,3vw,40px)}.sonuc strong{display:block;font:500 clamp(2rem,4vw,3rem)/1.15 var(--sans);letter-spacing:-.015em;margin:6px 0 10px;overflow-wrap:anywhere}.sonuc p{color:var(--muted);margin-bottom:20px}
+.bos{display:grid;place-items:center;text-align:center;color:var(--muted);gap:16px;padding:20px}.bos .fiyonk{width:120px}
+.oner{margin-top:clamp(28px,3.4vw,44px)}.oner .ust{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main class="ic">
+ <h2>Kim kime hediye alacak?</h2>
+ <p class="giris">Arkadaş grubunuzun ya da ofisin adlarını yazın, kurayı çekin. Telefonu sırayla uzatın, herkes yalnızca kendi paketini açsın.</p>
+ <div class="kur">
+  <div>
+   <form id="ekle"><label for="ad" style="grid-column:1/-1;margin:0">Katılanlar</label><input class="girdi" id="ad" maxlength="18" autocomplete="off" placeholder="Bir ad yazın"><button class="btn sade">Ekle</button></form>
+   <div class="haplar" id="adlar"></div>
+   <button class="btn" type="button" id="cek">Kurayı çek</button>
+   <p class="not" id="not" aria-live="polite"></p>
+  </div>
+  <div id="sahne" aria-live="polite"></div>
+ </div>
+ <div class="oner"><div class="ust"><h3>Kişi başı bütçeniz</h3><div class="haplar" id="butce" role="group" aria-label="Bütçe"><button class="hap" type="button" data-v="500">500 ₺’ya kadar</button><button class="hap" type="button" data-v="1000">1.000 ₺’ya kadar</button><button class="hap" type="button" data-v="2000">2.000 ₺’ya kadar</button></div></div><div class="urunler" id="liste"></div></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+const ONERI = { 500: ['yastik', 'bebekOrtu', 'bakliyat', 'nazarKirlent'], 1000: ['kilim', 'incir', 'kapLacivert', 'kirlent'], 2000: ['kimonoPudra', 'throwTuruncu', 'cantali', 'kimonoBej'] };
+const ANAHTAR = 'maya-kura-2026';
+let adlar = [], kura = null, bakan = [];
+try { const d = JSON.parse(localStorage.getItem(ANAHTAR)); if (d) ({ adlar, kura, bakan } = d); } catch (e) {}
+const temiz = s => s.replace(/[&<>"]/g, h => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[h]));
+const sakla = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ adlar, kura, bakan })); } catch (e) {} };
+function ciz() {
+  sakla();
+  $('#adlar').innerHTML = adlar.map((a, i) => `<button class="hap" type="button" data-v="${i}" aria-label="${temiz(a)} adını çıkar">${temiz(a)}${ikon('carpi', 16)}</button>`).join('');
+  $('#cek').disabled = adlar.length < 3; $('#cek').style.opacity = adlar.length < 3 ? .45 : 1; $('#cek').textContent = kura ? 'Yeniden çek' : 'Kurayı çek';
+  $('#not').textContent = adlar.length < 3 ? (adlar.length ? `En az 3 kişi gerekiyor, ${3 - adlar.length} ad daha ekleyin.` : 'En az 3 kişi gerekiyor.') : kura ? 'Yeniden çekerseniz bütün eşleşmeler değişir.' : `${adlar.length} kişi hazır.`;
+  $('#sahne').className = kura ? 'kutular' : 'bos';
+  $('#sahne').innerHTML = kura ? adlar.map((a, i) => `<button class="paket ${bakan.includes(i) ? 'bakti' : ''}" type="button" data-p="${i}" aria-label="${temiz(a)}, paketini aç">${i % 3 === 2 ? fiyonk('#893302', '#6B2701') : i % 3 ? fiyonk('#F3DCAF', '#DDB978') : fiyonk()}<b>${temiz(a)}</b></button>`).join('') : `${fiyonk()}<p>Kura çekilince paketler burada dizilecek.</p>`;
+}
+$('#ekle').addEventListener('submit', e => {
+  e.preventDefault(); const a = $('#ad').value.trim(); if (!a) return;
+  if (adlar.some(x => x.toLocaleLowerCase('tr') === a.toLocaleLowerCase('tr'))) { $('#not').textContent = `${a} zaten listede. Aynı adlı iki kişi varsa soyadının ilk harfini ekleyin.`; return; }
+  if (adlar.length >= 24) { $('#not').textContent = 'En fazla 24 kişi eklenebilir.'; return; }
+  adlar.push(a); kura = null; bakan = []; $('#ad').value = ''; ciz(); $('#ad').focus();
+});
+secince('#adlar', i => { adlar.splice(i, 1); kura = null; bakan = []; ciz(); });
+/* Karıştırıp halka yapar: kimse kendine çıkmaz, herkes bir hediye alır */
+$('#cek').onclick = () => {
+  const s = adlar.map((_, i) => i), sayi = new Uint32Array(s.length); crypto.getRandomValues(sayi);
+  for (let i = s.length - 1; i > 0; i--) { const j = sayi[i] % (i + 1); [s[i], s[j]] = [s[j], s[i]]; }
+  kura = []; s.forEach((k, i) => kura[k] = s[(i + 1) % s.length]); bakan = []; ciz();
+};
+$('#sahne').addEventListener('click', e => {
+  if (e.target.closest('#gizle')) { ciz(); return; }
+  const b = e.target.closest('[data-p]'); if (!b) return; const i = +b.dataset.p; if (!bakan.includes(i)) bakan.push(i); sakla();
+  $('#sahne').className = ''; $('#sahne').innerHTML = `<div class="sonuc"><span>${temiz(adlar[i])}, hediye alacağınız kişi</span><strong>${temiz(adlar[kura[i]])}</strong><p>Aklınızda tutun, kimseye söylemeyin.</p><button class="btn" id="gizle" type="button">Gizle ve telefonu uzat</button></div>`;
+  $('#gizle').focus({ preventScroll: true });
+});
+const butce = b => { isaretle('#butce', b); $('#liste').innerHTML = ONERI[b].map(kart).join(''); };
+secince('#butce', butce); butce(1000); ciz();
+</script>
+</body>
+</html>

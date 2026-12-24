@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karakuyu sponsorluğu | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+/* Renkler dizinin afişinden: gökyüzü, şalın kırmızısı */
+:root{--gok:#377793;--gece:#123F54;--sal:#B5382A}
+.sahne{position:relative;height:clamp(440px,46vw,780px);overflow:hidden;background:var(--gok)}
+.sahne picture img{object-position:100% 100%;animation:gir 2.2s cubic-bezier(.16,.8,.24,1) both;transform-origin:78% 100%}@keyframes gir{from{transform:scale(1.07)}}
+.ust{position:absolute;left:var(--pad);top:clamp(28px,3.6vw,60px);display:flex;align-items:flex-end;gap:clamp(18px,2.4vw,38px)}
+.ust img{width:auto;height:clamp(150px,17.5vw,290px);flex:none}
+h2{color:#fff;font-size:clamp(1.9rem,4.6vw,4.8rem);font-weight:600;line-height:1;letter-spacing:-.035em;margin-bottom:-.12em}
+.alt{display:flex;align-items:center;gap:clamp(16px,2.4vw,40px);padding:clamp(20px,2.2vw,34px) var(--pad)}
+.alt img{width:clamp(104px,10vw,150px);height:auto;flex:none;margin-left:-12px}
+.alt p{color:var(--gece);font-size:clamp(1.3rem,2.1vw,2.1rem);font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.alt a{flex:none;margin-left:auto;font-weight:600;color:var(--gece);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:var(--sal);text-decoration-thickness:2px;text-underline-offset:6px}.alt a:hover{color:var(--sal)}
+@media(max-width:620px){.sahne{height:auto;aspect-ratio:840/1130}.ust{left:20px;right:20px;top:22px;align-items:center;gap:18px}.ust img{height:37vw;max-height:210px}h2{font-size:clamp(1.4rem,7.5vw,2.7rem);margin:0}
+.alt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:22px 20px}.alt img{width:96px}.alt a{grid-column:2;margin:0;justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+ <div class="sahne">
+  <picture><source media="(max-width:620px)" srcset="karakuyu/afis-dikey.jpg"><img src="karakuyu/afis-genis.jpg" alt="Karakuyu dizisinin afişi"></picture>
+  <div class="ust"><img src="karakuyu/logo.png" alt="Karakuyu"><h2>dizisinde<br>bizleri<br>görebilirsiniz.</h2></div>
+ </div>
+ <div class="alt"><img src="karakuyu/kanald.png" alt="Kanal D"><p>Dizideki bütün ev tekstili ürünlerinin ana sponsoruyuz.</p><a id="urunler" target="_top">Ürünleri gör</a></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* "Ürünleri gör" bağlantısı. Dizideki ürünler için bir kategori açılınca adresini buraya yazın. */
+$('#urunler').href = SITE + '/yeni-gelenler';
+</script>
+</body>
+</html>

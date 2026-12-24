@@ -1,6 +1,6 @@
 /* MEET MAYA - ORTAK DOSYA
-   Fiyat, ürün adı veya link değişince YALNIZCA burayı güncelleyin; 15 alanın hepsi buradan okur.
-   Fiyatlar 20 Aralık 2026'da meetmayanatural.com ürün sayfalarından alındı. */
+   Fiyat, ürün adı veya link değişince YALNIZCA burayı güncelleyin; ilk 15 alan buradan okur (ürün slaytları slayt.js dosyasından).
+   Fiyatlar 24 Aralık 2026'da meetmayanatural.com ürün sayfalarından alındı. */
 const SITE = 'https://meetmayanatural.com';
 const WHATSAPP = '905079297231';
 const URUN = {

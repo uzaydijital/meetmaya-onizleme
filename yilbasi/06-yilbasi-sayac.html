@@ -29,7 +29,7 @@
    <h2 id="baslik">Yeni yıla sıcacık girin.</h2>
    <p class="giris" id="alt">Yılbaşı hediyenizi seçmek için kalan süre:</p>
    <div class="sayac" id="sayac" role="timer" aria-label="Yılbaşına kalan süre"></div>
-   <a class="btn kirmizi" target="_top" id="git">Yeni gelenlere bak</a>
+   <a class="btn kirmizi" target="_top" id="git">Tüm ürünlere bak</a>
   </div>
   <a class="buyuk" id="ana" target="_top"></a>
  </div>
@@ -42,7 +42,7 @@ const BITIS = YILBASI;
 { const r = rast(41); $('#kar').innerHTML = Array.from({ length: 26 }, () => { const b = 3 + r() * 5, s = 9 + r() * 10; return `<i style="left:${(r() * 100).toFixed(1)}%;width:${b.toFixed(1)}px;height:${b.toFixed(1)}px;opacity:${(.35 + r() * .5).toFixed(2)};--sap:${(r() * 80 - 40).toFixed(0)}px;animation-duration:${s.toFixed(1)}s;animation-delay:-${(r() * s).toFixed(1)}s"></i>`; }).join(''); }
 const BITINCE = { baslik: 'Mutlu yıllar.', alt: 'Kış daha uzun. Sizi sıcak tutacak yorgan ve örtüler burada.' };
 const BUYUK = 'kis7', ALTTAKILER = ['kimonoPudra', 'throwTuruncu', 'kirlent'];
-$('#git').href = SITE + '/yeni-gelenler';
+$('#git').href = SITE + '/tum-urunler';
 $('#ana').href = link(BUYUK);
 $('#ana').innerHTML = `<span class="foto"><img src="${gorsel(BUYUK, 1080)}" alt=""></span><span class="etiket"><span><b>${URUN[BUYUK].ad}</b><span class="fiyat">${tl(URUN[BUYUK].fiyat)}</span></span><span class="yuv">${ikon('sag')}</span></span>`;
 $('#serit').innerHTML = ALTTAKILER.map(k => `<a class="mini" href="${link(k)}" target="_top"><span class="foto"><img src="${gorsel(k, 360)}" alt=""></span><span><b>${URUN[k].ad}</b><span class="fiyat">${tl(URUN[k].fiyat)}</span></span><span class="yuv">${ikon('sag')}</span></a>`).join('');

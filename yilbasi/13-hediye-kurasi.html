@@ -13,8 +13,8 @@ form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}form .btn{pa
 #adlar{margin:16px 0 22px;min-height:48px}#adlar .hap{padding-right:10px}#adlar svg{opacity:.75}
 .not{color:var(--muted);margin-top:12px}
 .kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
-.paket{position:relative;aspect-ratio:1/1;border-radius:24px;background:linear-gradient(90deg,transparent calc(50% - 8px),var(--sari) 0 calc(50% + 8px),transparent 0),var(--buton);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:10px;margin-top:20px;transition:transform var(--gec)}
-.paket:nth-child(3n+2){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--clay) 0 calc(50% + 8px),transparent 0),var(--kirmizi)}.paket:nth-child(3n){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--buton) 0 calc(50% + 8px),transparent 0),var(--zeytin)}
+.paket{position:relative;aspect-ratio:1/1;border-radius:24px;background:linear-gradient(90deg,transparent calc(50% - 8px),var(--sari) 0 calc(50% + 8px),transparent 0),var(--mavi);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:10px;margin-top:20px;transition:transform var(--gec)}
+.paket:nth-child(3n+2){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--clay) 0 calc(50% + 8px),transparent 0),var(--kirmizi)}.paket:nth-child(3n){background:linear-gradient(90deg,transparent calc(50% - 8px),var(--kirmizi) 0 calc(50% + 8px),transparent 0),var(--buton)}
 .paket:hover{transform:translateY(-4px)}.paket .fiyonk{position:absolute;left:50%;top:-24px;width:78px;margin-left:-39px}
 .paket b{position:relative;background:var(--kart);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.paket.bakti{opacity:.55}
 .sonuc{text-align:center;background:var(--kart);border-radius:32px;padding:clamp(24px,3vw,40px)}.sonuc strong{display:block;font:500 clamp(2rem,4vw,3rem)/1.15 var(--sans);letter-spacing:-.015em;margin:6px 0 10px;overflow-wrap:anywhere}.sonuc p{color:var(--muted);margin-bottom:20px}
@@ -51,7 +51,7 @@ function ciz() {
   $('#cek').disabled = adlar.length < 3; $('#cek').style.opacity = adlar.length < 3 ? .45 : 1; $('#cek').textContent = kura ? 'Yeniden çek' : 'Kurayı çek';
   $('#not').textContent = adlar.length < 3 ? (adlar.length ? `En az 3 kişi gerekiyor, ${3 - adlar.length} ad daha ekleyin.` : 'En az 3 kişi gerekiyor.') : kura ? 'Yeniden çekerseniz bütün eşleşmeler değişir.' : `${adlar.length} kişi hazır.`;
   $('#sahne').className = kura ? 'kutular' : 'bos';
-  $('#sahne').innerHTML = kura ? adlar.map((a, i) => `<button class="paket ${bakan.includes(i) ? 'bakti' : ''}" type="button" data-p="${i}" aria-label="${temiz(a)}, paketini aç">${i % 3 === 2 ? fiyonk('#893302', '#6B2701') : i % 3 ? fiyonk('#F3DCAF', '#DDB978') : fiyonk()}<b>${temiz(a)}</b></button>`).join('') : `${fiyonk()}<p>Kura çekilince paketler burada dizilecek.</p>`;
+  $('#sahne').innerHTML = kura ? adlar.map((a, i) => `<button class="paket ${bakan.includes(i) ? 'bakti' : ''}" type="button" data-p="${i}" aria-label="${temiz(a)}, paketini aç">${i % 3 === 2 ? fiyonk('#EC6A3F', '#C24E27') : i % 3 ? fiyonk('#FFEBA0', '#E3C65A') : fiyonk()}<b>${temiz(a)}</b></button>`).join('') : `${fiyonk()}<p>Kura çekilince paketler burada dizilecek.</p>`;
 }
 $('#ekle').addEventListener('submit', e => {
   e.preventDefault(); const a = $('#ad').value.trim(); if (!a) return;

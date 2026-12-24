@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ana slider | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<style>
+.slider{position:relative;overflow:hidden}
+.iz{display:flex;transition:transform .8s cubic-bezier(.3,.7,.2,1);touch-action:pan-y}.iz.cek{transition:none}
+.slayt{position:relative;flex:0 0 100%;min-width:0;height:clamp(330px,43vw,780px)}
+.slayt img{object-position:var(--yer,50% 0)}
+/* Yazı, fotoğraftaki boş duvara oturur. sag: sağ duvar, orta: üst orta */
+.yazi{position:absolute;top:13%;left:74%;right:3.5%}
+.orta .yazi{top:7%;left:20%;right:20%;color:#fff}
+.yazi h2{font-size:clamp(1.6rem,3.3vw,3.7rem);line-height:1.08;letter-spacing:-.025em}
+.yazi p{margin-top:.6em;font-size:clamp(.94rem,1.25vw,1.2rem);line-height:1.45;color:var(--muted);text-wrap:balance}.orta .yazi p{color:#fff}
+.yazi .btn{min-height:42px;padding:8px 20px;margin-top:clamp(12px,1.5vw,24px);font-size:.92rem;box-shadow:none}
+.orta .btn{background:#fff;color:var(--ink)}.orta .btn:hover{background:var(--clay)}
+.kumanda{position:absolute;right:3.5%;bottom:clamp(14px,2vw,30px);display:flex;align-items:center;height:44px;padding:0 4px;border-radius:99px;background:#fff}
+.kumanda button{display:grid;place-items:center;height:44px}.ok{width:38px}.ok:hover{color:var(--kirmizi)}
+.nokta{width:24px}.nokta::before{content:"";width:8px;height:8px;border-radius:9px;background:#CFCFCF;transition:width var(--gec),background var(--gec)}.nokta[aria-current=true]::before{width:20px;background:var(--kirmizi)}
+@media(max-width:1000px){.orta .yazi p{display:none}}
+/* Telefon: fotoğraf üstte, yazı altında beyaz zeminde */
+@media(max-width:700px){
+ .slayt{height:auto;display:flex;flex-direction:column}
+ .slayt img{height:auto;aspect-ratio:1/1.02;object-position:var(--tel,50% 0)}
+ .yazi,.orta .yazi{position:static;padding:20px var(--pad) 4px;color:var(--ink);text-align:center}
+ .yazi h2{font-size:1.65rem;line-height:1.15;letter-spacing:-.015em}.yazi p,.orta .yazi p{display:block;margin-top:6px;font-size:1rem;color:var(--muted)}
+ .yazi .btn,.orta .btn{margin-top:14px;background:var(--buton);color:#fff}
+ .kumanda{position:static;justify-content:center;background:none}.ok{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="slider" aria-roledescription="slider" aria-label="Öne çıkanlar">
+ <div class="iz" id="iz"></div>
+ <div class="kumanda" id="kumanda"></div>
+</main>
+<script src="ortak.js"></script>
+<script>
+/* Slaytlar. yazi yeri: 'orta' (üst orta, beyaz yazı) ya da '' (sağ duvar, koyu yazı). tel: telefonda fotoğrafın görünen noktası */
+const RESIM = 'https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/';
+const SLIDER = [
+  { yeri: 'orta', baslik: 'Hem yorgan hem örtü', yazi: '7 kat müslin, ağırlık yapmadan ısıtır.', buton: 'Yorganlara bak', url: '/muslin-cift-kisilik-yorgan-yatak-ortusu', img: '76b3a46f-a39f-42aa-99cc-ef6b37aae7a3/{s}/manolyas.webp', tel: '46% 0' },
+  { yeri: '', baslik: 'Gül Bahçesi', yazi: '7 katlı müslin yorgan', buton: 'Yorganı incele', url: '/gul-bahcesi-7-katli-muslin-yorgan', img: '543484f1-2d37-4fb9-bf53-e12ea341600c/{s}/gulbahcesi1.webp', tel: '30% 0' },
+  { yeri: '', baslik: 'Her yıkamada daha yumuşak', yazi: '4 katlı müslin örtüler', buton: 'Tek kişilik örtüler', url: '/muslin-tek-kisilik-pike-yatak-ortuleri', img: '831fee97-d696-49df-8644-0483f6026787/{s}/dsf3692-copy.webp', tel: '62% 0' }
+];
+const SURE = 6000; /* Kendiliğinden geçiş süresi, milisaniye */
+const foto = (u, s) => RESIM + u.replace('{s}', s);
+$('#iz').innerHTML = SLIDER.map((s, i) => `<article class="slayt ${s.yeri}"><img src="${foto(s.img, 1080)}" srcset="${[1080, 1512, 1950, 2560].map(g => foto(s.img, g) + ' ' + g + 'w').join(', ')}" sizes="(max-width:700px) 153vw, 100vw" style="--tel:${s.tel}" alt="" draggable="false"${i ? '' : ' fetchpriority="high"'}><div class="yazi"><h2>${s.baslik}</h2><p>${s.yazi}</p><a class="btn" href="${SITE + s.url}" target="_top" draggable="false">${s.buton}</a></div></article>`).join('');
+$('#kumanda').innerHTML = `<button type="button" class="ok" data-y="-1" aria-label="Önceki slayt">${ikon('sol', 20)}</button>${SLIDER.map((s, i) => `<button type="button" class="nokta" data-i="${i}" aria-label="Slayt ${i + 1}: ${s.baslik}"></button>`).join('')}<button type="button" class="ok" data-y="1" aria-label="Sonraki slayt">${ikon('sag', 20)}</button>`;
+const iz = $('#iz'), S = [...iz.children], N = [...document.querySelectorAll('.nokta')];
+let n = 0, bekle = false, dur = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function goster(i) {
+  n = (i + S.length) % S.length;
+  iz.style.transform = `translateX(${-100 * n}%)`;
+  S.forEach((s, j) => s.inert = j !== n); N.forEach((b, j) => b.setAttribute('aria-current', j === n));
+}
+$('#kumanda').onclick = e => { const b = e.target.closest('button'); if (!b) return; dur = true; goster(b.dataset.i ? +b.dataset.i : n + +b.dataset.y); };
+/* Kendiliğinden geçiş: fare üzerindeyken bekler, dokununca ya da ok kullanınca durur */
+setInterval(() => { if (!bekle && !dur && !document.hidden) goster(n + 1); }, SURE);
+$('main').onmouseenter = () => bekle = true; $('main').onmouseleave = () => bekle = false;
+iz.addEventListener('focusin', () => dur = true);
+/* Parmakla kaydırma: slayt parmağı takip eder */
+let bas = null, fark = 0;
+iz.addEventListener('touchstart', e => { bas = e.touches[0]; fark = 0; dur = true; }, { passive: true });
+iz.addEventListener('touchmove', e => { if (!bas) return; const x = e.touches[0].clientX - bas.clientX, y = e.touches[0].clientY - bas.clientY; if (!fark && Math.abs(y) > Math.abs(x)) { bas = null; return; } fark = x; iz.classList.add('cek'); iz.style.transform = `translateX(calc(${-100 * n}% + ${x}px))`; }, { passive: true });
+const birak = () => { iz.classList.remove('cek'); const y = Math.abs(fark) > 45 ? -Math.sign(fark) : 0; bas = null; fark = 0; goster(Math.max(0, Math.min(S.length - 1, n + y))); };
+iz.addEventListener('touchend', birak); iz.addEventListener('touchcancel', birak);
+goster(0);
+</script>
+</body>
+</html>

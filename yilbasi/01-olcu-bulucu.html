@@ -28,12 +28,12 @@
  </div>
  <div class="sonuc">
   <svg viewBox="0 -8 520 272" role="img" aria-label="Yatağın önden görünümü ve örtünün sarkma payı">
-   <defs><pattern id="desen" width="34" height="34" patternUnits="userSpaceOnUse" x="243" y="4"><rect width="34" height="34" fill="#893302"/><path id="motif" fill="#F3DCAF"/></pattern></defs><g id="dizi"></g>
-   <ellipse cx="260" cy="226" rx="226" ry="11" fill="#F3DCAF"/>
-   <rect id="baslik" rx="22" fill="#B1652B"/><rect id="yatak" rx="8" fill="#FFFFFF"/>
+   <defs><pattern id="desen" width="34" height="34" patternUnits="userSpaceOnUse" x="243" y="4"><rect width="34" height="34" fill="#013567"/><path id="motif" fill="#FFEBA0"/></pattern></defs><g id="dizi"></g>
+   <ellipse cx="260" cy="226" rx="226" ry="11" fill="#FFEBA0"/>
+   <rect id="baslik" rx="22" fill="#EC6A3F"/><rect id="yatak" rx="8" fill="#FFFFFF"/>
    <rect id="y1" rx="15" fill="#FFFFFF"/><rect id="y2" rx="15" fill="#FFFFFF"/>
-   <path id="ortu" fill="url(#desen)"/><path id="kat" fill="none" stroke="#6B2701" stroke-width="2" stroke-linecap="round"/><path id="sacak" fill="none" stroke="#893302" stroke-width="7" stroke-dasharray="2 3"/>
-   <rect id="kurdele" width="18" fill="#FBC107"/><g id="fiy"></g>
+   <path id="ortu" fill="url(#desen)"/><path id="kat" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/><path id="sacak" fill="none" stroke="#013567" stroke-width="7" stroke-dasharray="2 3"/>
+   <rect id="kurdele" width="18" fill="#FFC300"/><g id="fiy"></g>
    <text id="t1" text-anchor="middle"></text><text id="t2" text-anchor="middle"></text><text id="t3" text-anchor="middle"></text>
   </svg>
   <div class="kutu" aria-live="polite"><div><strong id="olcu"></strong><p id="not"></p></div><a class="btn" id="git" target="_top"></a></div>
@@ -49,7 +49,7 @@ const OLCULER = [
 const YUKSEKLIK = [['Alçak', 40], ['Standart', 55], ['Yüksek', 70]];
 let en = 160, yuk = 55;
 $('#motif').setAttribute('d', ilmek(YILDIZ, 4, 4, 1.75));
-$('#dizi').innerHTML = '<path d="M14 0Q260 62 506 0" fill="none" stroke="#B1652B" stroke-width="1.4"/>' + Array.from({ length: 11 }, (_, i) => { const t = (i + .5) / 11; return `<path d="${kose5(14 + 492 * t, 124 * t * (1 - t) + 5, 9, (i % 3 - 1) * .2)}" fill="${i % 3 === 1 ? '#B1652B' : '#FBC107'}"/>`; }).join('');
+$('#dizi').innerHTML = '<path d="M14 0Q260 62 506 0" fill="none" stroke="#EC6A3F" stroke-width="1.4"/>' + Array.from({ length: 11 }, (_, i) => { const t = (i + .5) / 11; return `<path d="${kose5(14 + 492 * t, 124 * t * (1 - t) + 5, 9, (i % 3 - 1) * .2)}" fill="${i % 3 === 1 ? '#EC6A3F' : '#FFC300'}"/>`; }).join('');
 $('#fiy').innerHTML = '<g transform="scale(.567)">' + fiyonk().replace(/<\/?svg[^>]*>/g, '') + '</g>';
 $('#enler').innerHTML = [90, 100, 120, 140, 150, 160, 180, 200].map(e => `<button class="hap" type="button" data-v="${e}">${e} cm</button>`).join('');
 $('#yuk').innerHTML = YUKSEKLIK.map(([a, v]) => `<button class="hap" type="button" data-v="${v}">${a}<small>${v} cm</small></button>`).join('');

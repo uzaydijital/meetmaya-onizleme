@@ -96,7 +96,7 @@ const secince = (grup, f) => $(grup).addEventListener('click', e => { const b = 
 /* ---------- YILBAŞI SÜSLERİ ----------
    Motifler Kış Desenli yorganın dokumasından alındı: sekiz köşeli yıldız, geyik, çam. */
 const YILBASI = new Date('2027-01-01T00:00:00+03:00');
-const DAL = ['#7C7B1F', '#ADAC33', '#C9C768'];
+const DAL = ['#013567', '#2E6299', '#7FA6CF'];
 const rast = t => () => (t = (t * 16807) % 2147483647) / 2147483647;
 const YILDIZ = Array.from({ length: 15 }, (_, r) => Array.from({ length: 15 }, (_, c) => {
   const a = Math.abs(c - 7), b = Math.abs(r - 7), k = Math.min(a, b), u = Math.max(a, b);
@@ -112,12 +112,12 @@ const ilmek = (m, x = 0, y = 0, b = 1) => m.map((s, r) => [...s].map((h, c) => h
   const w = x - 2; for (let i = 0; i < w; i += 2) d += `M${i} 0h.9v.9h-.9zM${i} 20h.9v.9h-.9z`;
   document.documentElement.style.setProperty('--orgu', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 21" width="${w * 3}" height="63"><path d="${d}"/></svg>`)}")`);
 })();
-const fiyonk = (renk = '#FBC107', koyu = '#D99F00') => `<svg class="fiyonk" viewBox="0 0 120 92" aria-hidden="true"><g fill="${koyu}"><path d="M57 42C50 58 40 72 27 84l13-1 5 9c9-15 15-31 18-48z"/><path d="M63 42c7 16 17 30 30 42l-13-1-5 9C66 77 60 61 57 44z"/></g><g fill="${renk}"><path d="M60 38C46 10 16 0 9 13c-6 12-4 40 8 45 13 4 33-8 43-20z"/><path d="M60 38C74 10 104 0 111 13c6 12 4 40-8 45-13 4-33-8-43-20z"/></g><g fill="${koyu}"><path d="M56 37C44 22 26 15 19 21c-4 5-3 19 3 22 8 3 24-1 34-6z"/><path d="M64 37c12-15 30-22 37-16 4 5 3 19-3 22-8 3-24-1-34-6z"/></g><rect x="50" y="26" width="20" height="23" rx="8" fill="${renk}"/></svg>`;
+const fiyonk = (renk = '#FFC300', koyu = '#D9A300') => `<svg class="fiyonk" viewBox="0 0 120 92" aria-hidden="true"><g fill="${koyu}"><path d="M57 42C50 58 40 72 27 84l13-1 5 9c9-15 15-31 18-48z"/><path d="M63 42c7 16 17 30 30 42l-13-1-5 9C66 77 60 61 57 44z"/></g><g fill="${renk}"><path d="M60 38C46 10 16 0 9 13c-6 12-4 40 8 45 13 4 33-8 43-20z"/><path d="M60 38C74 10 104 0 111 13c6 12 4 40-8 45-13 4-33-8-43-20z"/></g><g fill="${koyu}"><path d="M56 37C44 22 26 15 19 21c-4 5-3 19 3 22 8 3 24-1 34-6z"/><path d="M64 37c12-15 30-22 37-16 4 5 3 19-3 22-8 3-24-1-34-6z"/></g><rect x="50" y="26" width="20" height="23" rx="8" fill="${renk}"/></svg>`;
 const kose5 = (x, y, r, a = 0) => 'M' + Array.from({ length: 10 }, (_, i) => { const q = a - Math.PI / 2 + i * Math.PI / 5, R = i % 2 ? r * .46 : r; return (x + R * Math.cos(q)).toFixed(1) + ' ' + (y + R * Math.sin(q)).toFixed(1); }).join('L') + 'Z';
 /* Bir noktaya iki çam iğnesi ekler; yol: koyu, orta, açık tonların çizgileri */
 const igne = (x, y, aci, r, yol, boy = 13) => { for (const s of [-1, 1]) { const q = aci + s * (.55 + r() * .75), L = boy * (.7 + r() * .55); yol[Math.floor(r() * 3)] += `M${x.toFixed(1)} ${y.toFixed(1)}l${(L * Math.cos(q)).toFixed(1)} ${(L * Math.sin(q)).toFixed(1)}`; } };
 const ignele = (yol, kal = 2) => yol.map((d, i) => `<path d="${d}" fill="none" stroke="${DAL[i]}" stroke-width="${kal}" stroke-linecap="round"/>`).join('');
-const isik = (x, y, r, b = 4.2) => `<g class="isik" style="animation-delay:${(-r() * 4).toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b * 2.1}" fill="#FBC107" opacity=".28"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b}" fill="#FBC107"/></g>`;
+const isik = (x, y, r, b = 4.2) => `<g class="isik" style="animation-delay:${(-r() * 4).toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b * 2.1}" fill="#FFC300" opacity=".28"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b}" fill="#FFC300"/></g>`;
 /* Genişliğe göre kendini yeniden çizen süs: <div class="sus" data-sus="cam"> veya "yildiz" */
 function susle(el) {
   let eski = 0;
@@ -131,16 +131,16 @@ function susle(el) {
     if (cam) {
       for (let x = 2; x < w; x += 3) { const t = x / w, [a, b] = P(t); igne(a, b, aci(t) + (r() < .5 ? 0 : Math.PI), r, yol); }
       const k = Math.round(w / 44);
-      for (let i = 0; i < k; i++) { const [a, b] = P((i + .5) / k), y = b + (r() - .5) * 12; on += i % 4 === 2 ? `<circle cx="${a}" cy="${y + 3}" r="7.5" fill="#B1652B"/><circle cx="${a - 2}" cy="${y + 1}" r="2" fill="#F3DCAF"/>` : isik(a, y, r); }
+      for (let i = 0; i < k; i++) { const [a, b] = P((i + .5) / k), y = b + (r() - .5) * 12; on += i % 4 === 2 ? `<circle cx="${a}" cy="${y + 3}" r="7.5" fill="#EC6A3F"/><circle cx="${a - 2}" cy="${y + 1}" r="2" fill="#FFEBA0"/>` : isik(a, y, r); }
     } else {
       const k = Math.round(w / 46);
-      for (let i = 0; i < k; i++) { const [a, b] = P((i + .5) / k); on += `<path d="${kose5(a, b + 5, 9, (r() - .5) * .5)}" fill="${i % 3 === 1 ? '#B1652B' : '#FBC107'}"/>`; }
+      for (let i = 0; i < k; i++) { const [a, b] = P((i + .5) / k); on += `<path d="${kose5(a, b + 5, 9, (r() - .5) * .5)}" fill="${i % 3 === 1 ? '#EC6A3F' : '#FFC300'}"/>`; }
     }
-    el.innerHTML = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true"><path d="${ip}" fill="none" stroke="#B1652B" stroke-width="${cam ? 3 : 1.4}"/>${ignele(yol)}${on}</svg>`;
+    el.innerHTML = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true"><path d="${ip}" fill="none" stroke="#EC6A3F" stroke-width="${cam ? 3 : 1.4}"/>${ignele(yol)}${on}</svg>`;
   };
   new ResizeObserver(ciz).observe(el); ciz();
 }
 $$('[data-sus]').forEach(susle);
-$$('[data-fiyonk]').forEach(e => e.innerHTML = e.dataset.fiyonk === 'koyu' ? fiyonk('#893302', '#6B2701') : fiyonk());
+$$('[data-fiyonk]').forEach(e => e.innerHTML = e.dataset.fiyonk === 'koyu' ? fiyonk('#013567', '#111111') : fiyonk());
 /* Kış Desenli yorganın öbür fotoğrafları */
 const KIS = { yatak: s => gorsel('kis7', s), arka: s => 'https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/d59cc068-999b-4f14-842c-42d9d7ff8099/image_' + s + '.webp', yakin: s => 'https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/faae42b4-42c2-4316-8720-6f2d137aeccc/' + s + '/yilbasi.webp', sacak: s => 'https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/9825a3cf-afaf-4cfd-aa14-54d8f398130e/' + s + '/yilbasi.webp' };

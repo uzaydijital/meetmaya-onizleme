@@ -31,7 +31,7 @@
 /* AYARLAR: gün ve o gün kapıdan çıkan ürün (ortak.js içindeki ürün adları) */
 const AY = 'Aralık';
 const KAPI = [[20, 'kilim'], [21, 'bebekBattaniye'], [22, 'throwTuruncu'], [23, 'kirlent'], [24, 'kis7'], [25, 'kimonoPudra'], [26, 'yastik'], [27, 'kuzu'], [28, 'baklavaIndigo'], [29, 'incir'], [30, 'bakliyat'], [31, 'bloomMenekse']];
-const RENK = [['#893302', '#F3DCAF'], ['#F3DCAF', '#893302'], ['#FBC107', '#893302'], ['#B1652B', '#FFFFFF'], ['#ADAC33', '#4A1C01']], MOTIF = [YILDIZ, CAM, GEYIK];
+const RENK = [['#013567', '#FFEBA0'], ['#FFEBA0', '#013567'], ['#FFC300', '#013567'], ['#EC6A3F', '#FFFFFF'], ['#2E6299', '#FFFFFF']], MOTIF = [YILDIZ, CAM, GEYIK];
 /* Bugün, Türkiye saatiyle. Denemek için adresin sonuna ?gun=31 eklenebilir */
 const dene = +new URLSearchParams(location.search).get('gun'), tr = new Date(Date.now() + 108e5), aralik = Date.UTC(2026, 11, 1);
 const BUGUN = dene || Math.floor((tr - aralik) / 864e5) + 1, ANAHTAR = 'maya-takvim-2026';

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müşteri yorumları | Meet Maya Natural</title>
+<link rel="stylesheet" href="ortak.css">
+<link rel="stylesheet" href="serit.css">
+<style>
+.ic{padding-block:clamp(24px,2.6vw,36px)}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}
+.ust>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+h2{font-size:clamp(1.35rem,2vw,1.7rem);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.puan{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.94rem}.puan b{color:var(--ink);font-size:1.7rem;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+/* Yıldızlar: --p dolu kısmın yüzdesi */
+.yildiz{--y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.2-5.8 3.2 1.3-6.5L2.6 9.4l6.6-.8z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");display:block;flex:none;width:calc(var(--b,20px)*5);height:var(--b,20px);background:linear-gradient(90deg,var(--sari) var(--p),var(--clay) var(--p));-webkit-mask:var(--y) 0 0/var(--b,20px) 100% repeat-x;mask:var(--y) 0 0/var(--b,20px) 100% repeat-x}
+#oklar{gap:8px}#oklar .yuv{width:44px;height:44px;box-shadow:inset 0 0 0 1px var(--line)}
+.serit{--ara:clamp(20px,2.4vw,32px);gap:calc(var(--ara)*2);padding-block:4px}
+/* Ekranda 3 yorum; yorumları yalnızca ince bir çizgi ayırır */
+.serit>li{position:relative;width:calc((100% - var(--ara)*4)/3)}
+.serit>li+li::before{content:"";position:absolute;left:calc(var(--ara)*-1);top:0;bottom:0;width:1px;background:var(--line)}
+blockquote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+blockquote .yildiz{margin-bottom:12px}
+blockquote p{font-weight:500;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
+footer{display:flex;align-items:center;gap:12px;font-size:.9rem;line-height:1.4}footer img{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sand)}
+footer b{display:block;font-weight:600}footer a{color:var(--muted);transition:color var(--gec)}footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:621px){.serit{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+@media(max-width:960px){.serit>li{width:calc((100% - var(--ara)*2)/2)}}
+@media(max-width:620px){.serit{--ara:16px;gap:32px}.serit>li{width:84%}.ust{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main class="ic">
+ <div class="ust"><div><h2>Müşterilerimiz ne diyor?</h2><p class="puan" id="puan"></p></div>
+  <div id="oklar"><button type="button" class="yuv" id="geri" aria-label="Önceki yorumlar"></button><button type="button" class="yuv" id="ileri" aria-label="Sonraki yorumlar"></button></div></div>
+ <ul class="serit" id="serit"></ul>
+</main>
+<script src="ortak.js"></script>
+<script src="serit.js"></script>
+<script>
+/* Sitedeki bütün ürünlerin yıldız ortalaması ve değerlendirme sayısı (24 Aralık 2026). Yeni yorum gelince elle güncellenir. */
+const PUAN = 4.9, SAYI = 475;
+/* Yorumlar ürün sayfalarından harfi harfine alındı; yeni yorum için bir satır kopyalayın */
+const YORUM = [
+  {"kim": "Sibel Y.", "yildiz": 5, "yorum": "Kalitesi, kullanım rahatlığı, deseninin güzelliği ve şıklığı, daha ne diyebilirim ki ! Mükemmel ürün çok beğendim ve herkese tavsiye ediyorum ☺️", "urun": "Sakura Çiçeği 7 Katlı Yorgan", "url": "/sakura-cicegi-7-katli-muslin-yorgan-kiremit", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/5fc587cb-fcaa-4732-8e4e-9b6051ba6aa3/1080/dsf3614-copy.webp"},
+  {"kim": "Rana Rukiye K.", "yildiz": 5, "yorum": "Çok ama çok güzel kullanmadan yorum yapmak istemedim yumuşacık herkes soruyor kesinlikle tavsiye ediyorum 🥰", "urun": "Kuzu Desenli Bebek Yorganı", "url": "/kuzu-desenli-7-katli-bebek-yorgani", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/64187ceb-f189-4918-8775-0eaf81d78e19/1080/aa8857c5-bd3a-4c45-b267-35843e6c49b4.webp"},
+  {"kim": "Nilay S.", "yildiz": 5, "yorum": "Ürün kalitesi çok güzel görseldekinin aynısı geldi. Paketleme çok özenli yapılmış severek kullanacağız . Teşekkür ederiz Meetmayanatural ailesi …..", "urun": "Baklava 7 Katlı Yorgan, Mürdüm", "url": "/baklava-desen-7-katli-muslin-yorgan-murdum", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/367d3905-9937-435e-b4d0-7f57bf2bee97/1080/murdum-baklava.webp"},
+  {"kim": "Neslihan K.", "yildiz": 5, "yorum": "Ürünüm elime ulaştı. Gerçekten ama gerçekten çok güzelmiş. Beklediğimden çok çok güzeldi. Kokulu sabun hediyeniz için ayrıca teşekkür ediyorum. Ellerinize sağlık", "urun": "Nazar Etnik Örtü", "url": "/nazar-muslin-etnik-desen-yatak-ortusu", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/1aff811e-b9bb-4940-b72f-3456c405ddc1/image_1080.webp"},
+  {"kim": "Özge B.", "yildiz": 5, "yorum": "Renk harika bir gül kurusu. Yumuşacık ve tam yaz pikesi. Çok beğendim teşekkürler.", "urun": "Düz Renk 4 Katlı Örtü", "url": "/muslin-yatak-ortusu-pike-4-katli-duz-renkler", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/a843835f-2876-4b24-8e78-3083412771e0/image_1080.webp"},
+  {"kim": "Nazlı Ö.", "yildiz": 5, "yorum": "Yakından çok daha güzel ve kaliteli🙏🥰", "urun": "Vespalı Kız Desenli Peştemal", "url": "/vespali-kiz-desenli-4-katli-muslin-pestamal", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/d1815d5e-f3dd-43aa-9671-65748497de29/1080/wespali-ozgur-kiz.webp"},
+  {"kim": "Gayem E.", "yildiz": 5, "yorum": "Yumuşacık çok güzel ve kalın bir müslin bayıldım yanında yastık kılıfı da hediye gönderilmiş çok teşekkür ediyorum", "urun": "Kalpli Tek Kişilik Yorgan, Mor", "url": "/muslin-kalpli-7-katli-tek-kisilik-yorgan-mor", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/665c240f-a3d3-457c-a95e-ca1c19860de7/1080/dsf3788-copy.webp"},
+  {"kim": "Sena ç.", "yildiz": 5, "yorum": "Gayet güzel yumuşacık. Yıkadım kurutmada kuruttum hiç bişey olmadı. Tavsiye ederim", "urun": "4 Katlı Yastık Kılıfı", "url": "/muslin-yastik-kilifi-4-katli-duz-renkler", "img": "https://cdn.myikas.com/images/4c086835-be8a-4da3-bbe1-6a7c1fed61f0/2916af7f-f0c5-4bc5-bf9b-d20713c5c052/image_1080.webp"}
+];
+const yildiz = (n, b) => `<span class="yildiz" role="img" aria-label="${String(n).replace('.', ',')} yıldız" style="--p:${n * 20}%;--b:${b}px"></span>`;
+$('#puan').innerHTML = `<b>${String(PUAN).replace('.', ',')}</b>${yildiz(PUAN, 22)}<span>${SAYI} değerlendirme</span>`;
+$('#serit').innerHTML = YORUM.map(y => `<li><blockquote><div>${yildiz(y.yildiz, 20)}<p>${y.yorum.replace(/ (?=[!.])/g, '\u00a0')}</p></div><footer><img src="${y.img}" alt="" loading="lazy"><div><b>${y.kim}</b><a href="${SITE + y.url}" target="_top">${y.urun}</a></div></footer></blockquote></li>`).join('');
+okKur();
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 .duzen{display:grid;gap:24px clamp(32px,6vw,100px)}@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
 .agac{position:relative;width:100%;max-width:600px;margin:0 auto}.agac>svg{width:100%;height:auto;overflow:visible}
 .top{position:absolute;width:16.5%;aspect-ratio:1;margin:-8.25% 0 0 -8.25%;border-radius:50%;transform-origin:50% -14%;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
-.top .foto{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 4px var(--sari),0 10px 16px -6px rgba(74,28,1,.55)}
+.top .foto{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 4px var(--sari),0 10px 16px -6px rgba(17,17,17,.55)}
 .top::before{content:"";position:absolute;left:50%;top:-14%;width:26%;height:15%;margin-left:-13%;border-radius:4px 4px 0 0;background:var(--kirmizi)}
 .top:hover{transform:rotate(7deg)}.top[aria-pressed=true]{transform:scale(1.16);z-index:1}.top[aria-pressed=true] .foto{box-shadow:0 0 0 5px var(--kart),0 0 0 10px var(--buton)}
 .bilgi{margin-top:26px;background:var(--sand);border-radius:36px;padding:clamp(12px,1.4vw,18px);max-width:460px}.bilgi .foto{aspect-ratio:1/.8;border-radius:26px}.bilgi .m{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:18px 8px 6px}.bilgi h3{flex:1 1 180px}.bilgi .fiyat{display:block;font:400 1rem/1.5 var(--sans);letter-spacing:0}
@@ -28,10 +28,10 @@
 const SUS = [['kirlent', 50, 29], ['kimonoPudra', 37, 44], ['kuzu', 61, 46], ['kilim', 47, 60], ['nazarKirlent', 27, 66], ['kis7', 70, 65], ['throwTuruncu', 37, 80], ['bloomMenekse', 59, 80], ['bebekBattaniye', 82, 82], ['incir', 15, 82]];
 /* Çam ağacı: aşağıdan yukarı kat kat dal, her dalda iğneler */
 (() => {
-  const r = rast(2027), cx = 300, KAT = 10; let s = '<path d="M278 590h44l6 92h-56z" fill="#6B2701"/>';
+  const r = rast(2027), cx = 300, KAT = 10; let s = '<path d="M278 590h44l6 92h-56z" fill="#111111"/>';
   for (let k = KAT - 1; k >= 0; k--) {
     const y = 78 + k * 50, en = 40 + k * 26, yol = ['', '', ''];
-    s += `<path d="M${cx} ${y - 34}L${cx + en * .86} ${y + 56}Q${cx} ${y + 92} ${cx - en * .86} ${y + 56}Z" fill="#6A6A1A"/>`;
+    s += `<path d="M${cx} ${y - 34}L${cx + en * .86} ${y + 56}Q${cx} ${y + 92} ${cx - en * .86} ${y + 56}Z" fill="#013567"/>`;
     const dal = 9 + k;
     for (let d = 0; d <= dal; d++) {
       const u = d / dal * 2 - 1, ex = cx + u * en * (.95 + r() * .12), ey = y + 46 + (1 - u * u) * 24 + r() * 10, sy = y - 24, n = Math.round(Math.hypot(ex - cx, ey - sy) / 4.4), aci = Math.atan2(ey - sy, ex - cx);
@@ -41,7 +41,7 @@ const SUS = [['kirlent', 50, 29], ['kimonoPudra', 37, 44], ['kuzu', 61, 46], ['k
   }
   /* Işık zinciri */
   for (let k = 1; k < KAT; k++) { const y = 96 + k * 50, en = 22 + k * 25; for (let i = 0; i < 3 + k; i++) { const u = (i + .5) / (3 + k) * 2 - 1; s += isik(cx + u * en + (k % 2) * 8, y + (1 - u * u) * 26 + u * 10, r, 4.4); } }
-  s += `<path transform="translate(261 -36)" fill="#FBC107" d="${ilmek(YILDIZ, 0, 0, 5.2)}"/>`;
+  s += `<path transform="translate(261 -36)" fill="#FFC300" d="${ilmek(YILDIZ, 0, 0, 5.2)}"/>`;
   $('#cam').innerHTML = s;
 })();
 $('#agac').insertAdjacentHTML('beforeend', SUS.map(([k, x, y]) => `<button class="top" type="button" data-v="${k}" style="left:${x}%;top:${y}%" aria-label="${URUN[k].ad}"><span class="foto"><img src="${gorsel(k, 180)}" alt=""></span></button>`).join(''));

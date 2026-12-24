@@ -1,0 +1,5 @@
+/* 17, 18 ve 19. alanların ortak şeridi */
+.serit{position:relative;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:6px var(--pad) 26px;scroll-padding-inline:var(--pad)}.serit::-webkit-scrollbar{display:none}
+.serit>li{flex:0 0 auto;scroll-snap-align:start;display:flex}.serit>li>*{width:100%}
+#oklar{display:flex;gap:10px}.yuv:disabled{opacity:.4;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}.yuv:disabled:hover{background:var(--kart)}
+@media(max-width:620px){.serit{gap:12px}#oklar{display:none}}
